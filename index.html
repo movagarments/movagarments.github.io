@@ -3,90 +3,8 @@
 <head>
 <meta charset="UTF-8">
 
-<div class="omodal" id="omodal" aria-hidden="true">
-  <div class="obox">
-    <button class="oclose" id="oclose" type="button" aria-label="Close">✕</button>
-    <div class="okick">Order Now · অর্ডার করুন</div>
-    <h3 id="oproduct"></h3>
-    <div class="oprice" id="oprice"></div>
-    <label>আপনার নাম<input id="oname" type="text" placeholder="নাম লিখুন"></label>
-    <label>মোবাইল নম্বর<input id="ophone" type="tel" placeholder="01XXXXXXXXX"></label>
-    <label>সম্পূর্ণ ঠিকানা<textarea id="oaddr" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></label>
-    <label>সাইজ / বয়স<input id="osize" type="text" placeholder="যেমন: ৫ বছর / L"></label>
-    <label>পছন্দের রঙ<input id="ocolor" type="text" placeholder="রঙের নাম লিখুন"></label>
-    <button class="oconfirm" id="oconfirm" type="button">অর্ডার কনফার্ম করুন →</button>
-    <div class="onote">অর্ডারটি আমাদের WhatsApp এ পাঠানো হবে। বাকি টাকা Cash on Delivery.</div>
-  </div>
-</div>
+
 <script>if(/\/index\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\/index\.html$/,"/")+location.search+location.hash)}
-var omodal = document.getElementById("omodal"), oProd = "", oPrice = "";
-function openOrder(prod, price){
-  oProd = prod; oPrice = price;
-  document.getElementById("oproduct").textContent = prod;
-  document.getElementById("oprice").textContent = price ? ("দাম: " + price) : "";
-  omodal.classList.add("open"); omodal.setAttribute("aria-hidden","false");
-}
-function closeOrder(){ omodal.classList.remove("open"); omodal.setAttribute("aria-hidden","true"); }
-document.querySelectorAll(".card .ordnow").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    var card = btn.closest(".card");
-    var bn = card.querySelector("h3").textContent.trim();
-    var en = card.querySelector(".en") ? card.querySelector(".en").textContent.trim() : "";
-    var pr = card.querySelector(".price") ? card.querySelector(".price").textContent.trim() : "";
-    openOrder(bn + (en ? " (" + en + ")" : ""), pr);
-  });
-});
-var fo = document.getElementById("featOrder");
-if (fo) fo.addEventListener("click", function(){ openOrder("বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)", "৳৬৫০"); });
-var po = document.getElementById("popOrder");
-if (po) po.addEventListener("click", function(){
-  var bn = document.getElementById("pbn").textContent.trim();
-  var en = document.getElementById("pen").textContent.trim();
-  var pr = document.getElementById("pprice").textContent.trim();
-  document.getElementById("pmodal").classList.remove("open");
-  openOrder(bn + (en ? " (" + en + ")" : ""), pr);
-});
-document.getElementById("oclose").addEventListener("click", closeOrder);
-omodal.addEventListener("click", function(e){ if (e.target === omodal) closeOrder(); });
-document.getElementById("oconfirm").addEventListener("click", function(){
-  var name = document.getElementById("oname").value.trim();
-  var phone = document.getElementById("ophone").value.trim();
-  var addr = document.getElementById("oaddr").value.trim();
-  var size = document.getElementById("osize").value.trim();
-  var color = document.getElementById("ocolor").value.trim();
-  if (!name || !phone || !addr){ alert("অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।"); return; }
-  var msg = "নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: " + oProd + "\nদাম: " + oPrice + "\n— — —\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + addr + "\nসাইজ/বয়স: " + (size || "-") + "\nরঙ: " + (color || "-");
-  window.open("https://wa.me/8801824569562?text=" + encodeURIComponent(msg), "_blank");
-  closeOrder();
-});
-
-function makeZoom(wrap, img){
-  if (!wrap || !img) return;
-  function setOrigin(e){
-    var r = wrap.getBoundingClientRect();
-    var x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
-    img.style.transformOrigin = x + "% " + y + "%";
-  }
-  wrap.addEventListener("mouseenter", function(e){ setOrigin(e); wrap.classList.add("zon"); });
-  wrap.addEventListener("mousemove", setOrigin);
-  wrap.addEventListener("mouseleave", function(){ wrap.classList.remove("zon"); });
-  wrap.addEventListener("touchstart", function(e){
-    var t = e.touches[0];
-    if (wrap.classList.contains("zon")) { setOrigin(t); }
-    else { setOrigin(t); wrap.classList.add("zon"); }
-  }, {passive:true});
-  wrap.addEventListener("touchmove", function(e){ if (wrap.classList.contains("zon")) setOrigin(e.touches[0]); }, {passive:true});
-  wrap.addEventListener("touchend", function(e){
-    if (wrap.classList.contains("zon") && e.touches.length === 0) { /* keep zoom until tap elsewhere */ }
-  });
-  wrap.addEventListener("click", function(e){
-    if (window.matchMedia("(hover: none)").matches) { wrap.classList.toggle("zon"); setOrigin(e); }
-  });
-  img.addEventListener("dblclick", function(){ wrap.classList.remove("zon"); });
-}
-
-var pz = document.querySelector(".pimg.zoomview");
-if (pz) makeZoom(pz, pz.querySelector("img"));
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOVA — Move With Style | ফ্যাশন ফর বাংলাদেশ</title>
@@ -832,6 +750,21 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
 </div>
 
 
+<div class="omodal" id="omodal" aria-hidden="true">
+  <div class="obox">
+    <button class="oclose" id="oclose" type="button" aria-label="Close">✕</button>
+    <div class="okick">Order Now · অর্ডার করুন</div>
+    <h3 id="oproduct"></h3>
+    <div class="oprice" id="oprice"></div>
+    <label>আপনার নাম<input id="oname" type="text" placeholder="নাম লিখুন"></label>
+    <label>মোবাইল নম্বর<input id="ophone" type="tel" placeholder="01XXXXXXXXX"></label>
+    <label>সম্পূর্ণ ঠিকানা<textarea id="oaddr" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></label>
+    <label>সাইজ / বয়স<input id="osize" type="text" placeholder="যেমন: ৫ বছর / L"></label>
+    <label>পছন্দের রঙ<input id="ocolor" type="text" placeholder="রঙের নাম লিখুন"></label>
+    <button class="oconfirm" id="oconfirm" type="button">অর্ডার কনফার্ম করুন →</button>
+    <div class="onote">অর্ডারটি আমাদের WhatsApp এ পাঠানো হবে। বাকি টাকা Cash on Delivery.</div>
+  </div>
+</div>
 <script>
 document.querySelectorAll(".wa-order").forEach(function(a){
   var item = a.getAttribute("data-item") || "পণ্য";
@@ -877,6 +810,74 @@ pmodal.addEventListener("click", function(e){ if (e.target === pmodal) pmodal.cl
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") pmodal.classList.remove("open"); });
 var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .08});
 document.querySelectorAll(".card, .sec-head, .featured, .story").forEach(function(el){ el.classList.add("rv"); io.observe(el); });
+var omodal = document.getElementById("omodal"), oProd = "", oPrice = "";
+function openOrder(prod, price){
+  oProd = prod; oPrice = price;
+  document.getElementById("oproduct").textContent = prod;
+  document.getElementById("oprice").textContent = price ? ("দাম: " + price) : "";
+  omodal.classList.add("open"); omodal.setAttribute("aria-hidden","false");
+}
+function closeOrder(){ omodal.classList.remove("open"); omodal.setAttribute("aria-hidden","true"); }
+document.querySelectorAll(".card .ordnow").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var card = btn.closest(".card");
+    var bn = card.querySelector("h3").textContent.trim();
+    var en = card.querySelector(".en") ? card.querySelector(".en").textContent.trim() : "";
+    var pr = card.querySelector(".price") ? card.querySelector(".price").textContent.trim() : "";
+    openOrder(bn + (en ? " (" + en + ")" : ""), pr);
+  });
+});
+var fo = document.getElementById("featOrder");
+if (fo) fo.addEventListener("click", function(){ openOrder("বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)", "৳৬৫০"); });
+var po = document.getElementById("popOrder");
+if (po) po.addEventListener("click", function(){
+  var bn = document.getElementById("pbn").textContent.trim();
+  var en = document.getElementById("pen").textContent.trim();
+  var pr = document.getElementById("pprice").textContent.trim();
+  document.getElementById("pmodal").classList.remove("open");
+  openOrder(bn + (en ? " (" + en + ")" : ""), pr);
+});
+document.getElementById("oclose").addEventListener("click", closeOrder);
+omodal.addEventListener("click", function(e){ if (e.target === omodal) closeOrder(); });
+document.getElementById("oconfirm").addEventListener("click", function(){
+  var name = document.getElementById("oname").value.trim();
+  var phone = document.getElementById("ophone").value.trim();
+  var addr = document.getElementById("oaddr").value.trim();
+  var size = document.getElementById("osize").value.trim();
+  var color = document.getElementById("ocolor").value.trim();
+  if (!name || !phone || !addr){ alert("অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।"); return; }
+  var msg = "নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: " + oProd + "\nদাম: " + oPrice + "\n— — —\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + addr + "\nসাইজ/বয়স: " + (size || "-") + "\nরঙ: " + (color || "-");
+  window.open("https://wa.me/8801824569562?text=" + encodeURIComponent(msg), "_blank");
+  closeOrder();
+});
+
+function makeZoom(wrap, img){
+  if (!wrap || !img) return;
+  function setOrigin(e){
+    var r = wrap.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+    img.style.transformOrigin = x + "% " + y + "%";
+  }
+  wrap.addEventListener("mouseenter", function(e){ setOrigin(e); wrap.classList.add("zon"); });
+  wrap.addEventListener("mousemove", setOrigin);
+  wrap.addEventListener("mouseleave", function(){ wrap.classList.remove("zon"); });
+  wrap.addEventListener("touchstart", function(e){
+    var t = e.touches[0];
+    if (wrap.classList.contains("zon")) { setOrigin(t); }
+    else { setOrigin(t); wrap.classList.add("zon"); }
+  }, {passive:true});
+  wrap.addEventListener("touchmove", function(e){ if (wrap.classList.contains("zon")) setOrigin(e.touches[0]); }, {passive:true});
+  wrap.addEventListener("touchend", function(e){
+    if (wrap.classList.contains("zon") && e.touches.length === 0) { /* keep zoom until tap elsewhere */ }
+  });
+  wrap.addEventListener("click", function(e){
+    if (window.matchMedia("(hover: none)").matches) { wrap.classList.toggle("zon"); setOrigin(e); }
+  });
+  img.addEventListener("dblclick", function(){ wrap.classList.remove("zon"); });
+}
+
+var pz = document.querySelector(".pimg.zoomview");
+if (pz) makeZoom(pz, pz.querySelector("img"));
 </script>
 </body>
 </html>

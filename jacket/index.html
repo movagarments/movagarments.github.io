@@ -3,53 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <script>if(/\/index\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\/index\.html$/,"/")+location.search+location.hash)}
-const omodal = document.getElementById('omodal');
-btn.addEventListener('click', () => {
-  const pk = picked.textContent.replace(/^—\s*/, '').trim();
-  if (pk) document.getElementById('ocolor').value = pk;
-  omodal.classList.add('open');
-});
-document.getElementById('oclose').addEventListener('click', () => omodal.classList.remove('open'));
-omodal.addEventListener('click', e => { if (e.target === omodal) omodal.classList.remove('open'); });
-document.getElementById('oconfirm').addEventListener('click', () => {
-  const name = document.getElementById('oname').value.trim();
-  const phone = document.getElementById('ophone').value.trim();
-  const addr = document.getElementById('oaddr').value.trim();
-  const size = document.getElementById('osize').value.trim();
-  const color = document.getElementById('ocolor').value.trim();
-  if (!name || !phone || !addr){ alert('অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।'); return; }
-  const msg = 'নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)\nদাম: ৳৬৫০\n— — —\nনাম: ' + name + '\nমোবাইল: ' + phone + '\nঠিকানা: ' + addr + '\nবয়স/সাইজ: ' + (size || '-') + '\nরঙ: ' + (color || '-');
-  window.open('https://wa.me/8801824569562?text=' + encodeURIComponent(msg), '_blank');
-  omodal.classList.remove('open');
-});
-
-function makeZoom(wrap, img){
-  if (!wrap || !img) return;
-  function setOrigin(e){
-    var r = wrap.getBoundingClientRect();
-    var x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
-    img.style.transformOrigin = x + "% " + y + "%";
-  }
-  wrap.addEventListener("mouseenter", function(e){ setOrigin(e); wrap.classList.add("zon"); });
-  wrap.addEventListener("mousemove", setOrigin);
-  wrap.addEventListener("mouseleave", function(){ wrap.classList.remove("zon"); });
-  wrap.addEventListener("touchstart", function(e){
-    var t = e.touches[0];
-    if (wrap.classList.contains("zon")) { setOrigin(t); }
-    else { setOrigin(t); wrap.classList.add("zon"); }
-  }, {passive:true});
-  wrap.addEventListener("touchmove", function(e){ if (wrap.classList.contains("zon")) setOrigin(e.touches[0]); }, {passive:true});
-  wrap.addEventListener("touchend", function(e){
-    if (wrap.classList.contains("zon") && e.touches.length === 0) { /* keep zoom until tap elsewhere */ }
-  });
-  wrap.addEventListener("click", function(e){
-    if (window.matchMedia("(hover: none)").matches) { wrap.classList.toggle("zon"); setOrigin(e); }
-  });
-  img.addEventListener("dblclick", function(){ wrap.classList.remove("zon"); });
-}
-
-makeZoom(document.querySelector(".viewer.zoomview"), document.getElementById("mainImg"));
-document.querySelectorAll(".sw").forEach(function(b){ b.addEventListener("click", function(){ document.querySelector(".viewer").classList.remove("zon"); }); });
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kids Winter Jacket — বাচ্চাদের শীতের জ্যাকেট | MOVA</title>
@@ -245,6 +198,53 @@ COLORS.forEach(([file, name], i) => {
   };
   box.appendChild(b);
 });
+const omodal = document.getElementById('omodal');
+btn.addEventListener('click', () => {
+  const pk = picked.textContent.replace(/^—\s*/, '').trim();
+  if (pk) document.getElementById('ocolor').value = pk;
+  omodal.classList.add('open');
+});
+document.getElementById('oclose').addEventListener('click', () => omodal.classList.remove('open'));
+omodal.addEventListener('click', e => { if (e.target === omodal) omodal.classList.remove('open'); });
+document.getElementById('oconfirm').addEventListener('click', () => {
+  const name = document.getElementById('oname').value.trim();
+  const phone = document.getElementById('ophone').value.trim();
+  const addr = document.getElementById('oaddr').value.trim();
+  const size = document.getElementById('osize').value.trim();
+  const color = document.getElementById('ocolor').value.trim();
+  if (!name || !phone || !addr){ alert('অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।'); return; }
+  const msg = 'নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)\nদাম: ৳৬৫০\n— — —\nনাম: ' + name + '\nমোবাইল: ' + phone + '\nঠিকানা: ' + addr + '\nবয়স/সাইজ: ' + (size || '-') + '\nরঙ: ' + (color || '-');
+  window.open('https://wa.me/8801824569562?text=' + encodeURIComponent(msg), '_blank');
+  omodal.classList.remove('open');
+});
+
+function makeZoom(wrap, img){
+  if (!wrap || !img) return;
+  function setOrigin(e){
+    var r = wrap.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+    img.style.transformOrigin = x + "% " + y + "%";
+  }
+  wrap.addEventListener("mouseenter", function(e){ setOrigin(e); wrap.classList.add("zon"); });
+  wrap.addEventListener("mousemove", setOrigin);
+  wrap.addEventListener("mouseleave", function(){ wrap.classList.remove("zon"); });
+  wrap.addEventListener("touchstart", function(e){
+    var t = e.touches[0];
+    if (wrap.classList.contains("zon")) { setOrigin(t); }
+    else { setOrigin(t); wrap.classList.add("zon"); }
+  }, {passive:true});
+  wrap.addEventListener("touchmove", function(e){ if (wrap.classList.contains("zon")) setOrigin(e.touches[0]); }, {passive:true});
+  wrap.addEventListener("touchend", function(e){
+    if (wrap.classList.contains("zon") && e.touches.length === 0) { /* keep zoom until tap elsewhere */ }
+  });
+  wrap.addEventListener("click", function(e){
+    if (window.matchMedia("(hover: none)").matches) { wrap.classList.toggle("zon"); setOrigin(e); }
+  });
+  img.addEventListener("dblclick", function(){ wrap.classList.remove("zon"); });
+}
+
+makeZoom(document.querySelector(".viewer.zoomview"), document.getElementById("mainImg"));
+document.querySelectorAll(".sw").forEach(function(b){ b.addEventListener("click", function(){ document.querySelector(".viewer").classList.remove("zon"); }); });
 </script>
 </body>
 </html>
