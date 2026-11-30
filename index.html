@@ -307,6 +307,10 @@ header.wc-sc{box-shadow:0 12px 34px rgba(42,22,8,.20)}
 @keyframes wcPop{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
 .wc-rv{opacity:0;transform:translateY(30px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 .wc-rv.wc-in{opacity:1;transform:none}
+.hero-copy h1{filter:drop-shadow(0 10px 30px rgba(20,8,2,.45))}
+.hero-copy h1 .hl1{color:#FBF5EA}
+.hero-copy h1 .hl2{background:linear-gradient(100deg,#F3C96B 0%,#E08A4C 28%,#FBF5EA 52%,#C96F3B 76%,#F3C96B 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.14em;margin-bottom:-.14em;animation:wcShine 7s ease-in-out infinite}
+@keyframes wcShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .wc-giant{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(92px,18.5vw,264px);line-height:1;padding:16px 0 10px;text-align:center;color:rgba(251,245,234,.13);letter-spacing:.03em;user-select:none;pointer-events:none;margin-top:26px}
 footer{overflow:hidden}
 @media(max-width:640px){.hero::after{font-size:36vw;bottom:1vw}.sec-head .kick::before{width:30px}}
@@ -340,7 +344,7 @@ footer{overflow:hidden}
   <div class="shade"></div>
   <div class="hero-copy">
     <div class="kick">New Collection</div>
-    <h1>Move<br>With Style</h1>
+    <h1><span class="hl1">Move</span><br><span class="hl2">With Style</span></h1>
     <div class="copy-line"></div>
     <a class="shop-btn" href="#men">Shop Now <span aria-hidden="true">→</span></a>
   </div>
