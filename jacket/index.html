@@ -36,7 +36,7 @@ h1{font-family:'Fraunces',serif;font-size:clamp(30px,4.4vw,44px);line-height:1.0
 .price s{font-size:23px;opacity:.45;font-weight:500;margin-left:8px}
 .lbl{margin:22px 0 10px;font-weight:700;font-size:16px}
 .lbl span{color:var(--terra)}
-.colors{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .sw{border:2px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:center;font-family:inherit;transition:border-color .15s,transform .15s}
 .sw img{width:100%;height:86px;object-fit:cover;object-position:top center}
 .sw span{display:block;font-size:12.5px;font-weight:600;padding:6px 2px}
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
       <p class="desc">ওয়াটারপ্রুফ কাপড়, ভিতরে নরম শেরপা লাইনিং, এক্সপোর্ট কোয়ালিটি। শীতের ঠান্ডায় আপনার সোনামণির জন্য আরাম আর স্টাইল — দুটোই একসাথে। সারাদেশে হোম ডেলিভারি।</p>
       <div class="price"><small>OFFER PRICE · অফার প্রাইস</small>৳650 <s>৳850</s></div>
 
-      <div class="lbl">রঙ বেছে নিন — <span id="picked">15টি রঙ আছে</span></div>
+      <div class="lbl">রঙ বেছে নিন — <span id="picked">8টি রঙ আছে</span></div>
       <div class="colors" id="colors"></div>
 
       <div class="lbl">সাইজ</div>
@@ -100,8 +100,8 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
 
   <div class="allcolors">
     <h2>সব রঙ একসাথে</h2>
-    <p>কালো, টিল, আকাশী, গোলাপি, লাল, ম্যাজেন্টা, হালকা নীল, কমলা — আরও অনেক রঙ</p>
-    <img src="../images/jacket-colors-all.jpg" alt="MOVA Kids Jacket — সব রঙ">
+    <p>রাস্ট ব্রাউন, বেইজ, গোলাপি, মিন্ট, ধূসর, স্টিল ব্লু, নেভি — পছন্দের রঙটা বেছে নিন</p>
+    <img src="../images/wa-all.jpg" alt="MOVA Kids Jacket — সব রঙ">
   </div>
 </div>
 
@@ -113,21 +113,14 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
 
 <script>
 const COLORS = [
-  ['jacket-01','ম্যাজেন্টা'],
-  ['jacket-05','লাল'],
-  ['jacket-25','মেরুন'],
-  ['jacket-20','গোলাপি'],
-  ['jacket-06','ল্যাভেন্ডার'],
-  ['jacket-02','অলিভ গ্রিন'],
-  ['jacket-19','চকলেট বাদামি'],
-  ['jacket-08','কালো'],
-  ['jacket-21','ধূসর'],
-  ['jacket-04','নেভি ব্লু'],
-  ['jacket-07','স্টিল ব্লু'],
-  ['jacket-09','আকাশী নীল'],
-  ['jacket-22','রয়েল ব্লু'],
-  ['jacket-03','হালকা আকাশী'],
-  ['jacket-23','ক্রিম']
+  ['wa-rust','রাস্ট ব্রাউন'],
+  ['wa-beige','বেইজ ক্রিম'],
+  ['wa-beige2','হালকা বেইজ'],
+  ['wa-pink','হালকা গোলাপি'],
+  ['wa-mint','মিন্ট সবুজ'],
+  ['wa-grey','হালকা ধূসর'],
+  ['wa-blue','স্টিল ব্লু'],
+  ['wa-navy','নেভি ব্লু — ভিতরের লাইনিং']
 ];
 const box = document.getElementById('colors');
 const main = document.getElementById('mainImg');
@@ -137,11 +130,11 @@ const btn = document.getElementById('orderBtn');
 COLORS.forEach(([file, name], i) => {
   const b = document.createElement('button');
   b.className = 'sw';
-  b.innerHTML = '<img loading="lazy" src="../images/colors/' + file + '.jpg" alt="' + name + '"><span>' + name + '</span>';
+  b.innerHTML = '<img loading="lazy" src="../images/wa/' + file + '.jpg" alt="' + name + '"><span>' + name + '</span>';
   b.onclick = () => {
     document.querySelectorAll('.sw').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    main.src = '../images/colors/' + file + '.jpg';
+    main.src = '../images/wa/' + file + '.jpg';
     cname.textContent = 'রঙ: ' + name;
     picked.textContent = name;
     const msg = 'আসসালামু আলাইকুম, আমি MOVA Kids Winter Jacket অর্ডার করতে চাই। রঙ: ' + name + ', দাম: ৳650।';
