@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
       <p class="desc">ওয়াটারপ্রুফ কাপড়, ভিতরে নরম শেরপা লাইনিং, এক্সপোর্ট কোয়ালিটি। শীতের ঠান্ডায় আপনার সোনামণির জন্য আরাম আর স্টাইল — দুটোই একসাথে। সারাদেশে হোম ডেলিভারি।</p>
       <div class="price"><small>OFFER PRICE · অফার প্রাইস</small>৳৬৫০ <s>৳৮৫০</s></div>
 
-      <div class="lbl">রঙ বেছে নিন — <span id="picked">8টি রঙ আছে</span></div>
+      <div class="lbl">রঙ বেছে নিন <span id="picked"></span></div>
       <div class="colors" id="colors"></div>
 
       <div class="lbl">সাইজ</div>
@@ -137,7 +137,7 @@ COLORS.forEach(([file, name], i) => {
     b.classList.add('on');
     main.src = '../images/wa/' + file + '.jpg';
     cname.textContent = 'রঙ: ' + name;
-    picked.textContent = name;
+    picked.textContent = '— ' + name;
     const msg = 'আসসালামু আলাইকুম, আমি MOVA Kids Winter Jacket অর্ডার করতে চাই। রঙ: ' + name + ', দাম: ৳৬৫০।';
     btn.href = 'https://wa.me/8801824569562?text=' + encodeURIComponent(msg);
     main.scrollIntoView({behavior:'smooth', block:'center'});
