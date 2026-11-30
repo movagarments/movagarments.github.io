@@ -59,6 +59,34 @@ document.getElementById("oconfirm").addEventListener("click", function(){
   window.open("https://wa.me/8801824569562?text=" + encodeURIComponent(msg), "_blank");
   closeOrder();
 });
+
+function makeZoom(wrap, img){
+  if (!wrap || !img) return;
+  function setOrigin(e){
+    var r = wrap.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+    img.style.transformOrigin = x + "% " + y + "%";
+  }
+  wrap.addEventListener("mouseenter", function(e){ setOrigin(e); wrap.classList.add("zon"); });
+  wrap.addEventListener("mousemove", setOrigin);
+  wrap.addEventListener("mouseleave", function(){ wrap.classList.remove("zon"); });
+  wrap.addEventListener("touchstart", function(e){
+    var t = e.touches[0];
+    if (wrap.classList.contains("zon")) { setOrigin(t); }
+    else { setOrigin(t); wrap.classList.add("zon"); }
+  }, {passive:true});
+  wrap.addEventListener("touchmove", function(e){ if (wrap.classList.contains("zon")) setOrigin(e.touches[0]); }, {passive:true});
+  wrap.addEventListener("touchend", function(e){
+    if (wrap.classList.contains("zon") && e.touches.length === 0) { /* keep zoom until tap elsewhere */ }
+  });
+  wrap.addEventListener("click", function(e){
+    if (window.matchMedia("(hover: none)").matches) { wrap.classList.toggle("zon"); setOrigin(e); }
+  });
+  img.addEventListener("dblclick", function(){ wrap.classList.remove("zon"); });
+}
+
+var pz = document.querySelector(".pimg.zoomview");
+if (pz) makeZoom(pz, pz.querySelector("img"));
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOVA — Move With Style | ফ্যাশন ফর বাংলাদেশ</title>
@@ -309,6 +337,12 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
   .slide.s3 img{object-position:center 10%}
   .slide.s4 img{object-position:center 10%}
 }
+
+/* ===== PHOTO ZOOM (hover PC / touch mobile) ===== */
+.zoomview{overflow:hidden;cursor:zoom-in}
+.zoomview img{transition:transform .3s ease}
+.zoomview.zon{cursor:zoom-out}
+.zoomview.zon img{transform:scale(2.1)}
 </style>
 </head>
 <body>
@@ -790,7 +824,7 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
 <div class="pmodal" id="pmodal">
   <div class="pbox">
     <button class="px" id="pclose" aria-label="Close">✕</button>
-    <div class="pimg"><img id="pimg" src="" alt="MOVA product"></div>
+    <div class="pimg zoomview"><img id="pimg" src="" alt="MOVA product"></div>
     <div class="ptx">
       <div class="kick">MOVA Collection</div>
       <h3 id="pbn"></h3>
