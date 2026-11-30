@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
 
 <header>
   <div class="hwrap">
-    <a class="back" href="index.html">← সব কালেকশন</a>
+    <a class="back" href="../index.html">← সব কালেকশন</a>
     <div class="logo">MOVA<small>MOVE WITH STYLE</small></div>
     <a class="back" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
   <div class="grid">
     <div>
       <div class="viewer">
-        <img id="mainImg" src="images/kids-jacket-ad.jpg" alt="MOVA Kids Winter Jacket">
+        <img id="mainImg" src="../images/kids-jacket-ad.jpg" alt="MOVA Kids Winter Jacket">
         <div class="vname"><span id="colorName" style="color:var(--ink)">অ্যাড ফটো — ছেলে ও মেয়ের লুক</span><span>৳650</span></div>
       </div>
     </div>
@@ -101,12 +101,12 @@ footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;font
   <div class="allcolors">
     <h2>সব রঙ একসাথে</h2>
     <p>কালো, টিল, আকাশী, গোলাপি, লাল, ম্যাজেন্টা, হালকা নীল, কমলা — আরও অনেক রঙ</p>
-    <img src="images/jacket-colors-all.jpg" alt="MOVA Kids Jacket — সব রঙ">
+    <img src="../images/jacket-colors-all.jpg" alt="MOVA Kids Jacket — সব রঙ">
   </div>
 </div>
 
 <footer>
-  MOVA — Move With Style · WhatsApp: 01824-569562 · movafashion@gmail.com · <a href="index.html" style="text-decoration:underline">movafashion.github.io</a>
+  MOVA — Move With Style · WhatsApp: 01824-569562 · movafashion@gmail.com · <a href="../index.html" style="text-decoration:underline">movafashion.github.io</a>
 </footer>
 
 <a class="wa-float" href="https://wa.me/8801824569562" target="_blank" rel="noopener">💬 অর্ডার করুন</a>
@@ -137,11 +137,11 @@ const btn = document.getElementById('orderBtn');
 COLORS.forEach(([file, name], i) => {
   const b = document.createElement('button');
   b.className = 'sw';
-  b.innerHTML = '<img loading="lazy" src="images/colors/' + file + '.jpg" alt="' + name + '"><span>' + name + '</span>';
+  b.innerHTML = '<img loading="lazy" src="../images/colors/' + file + '.jpg" alt="' + name + '"><span>' + name + '</span>';
   b.onclick = () => {
     document.querySelectorAll('.sw').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    main.src = 'images/colors/' + file + '.jpg';
+    main.src = '../images/colors/' + file + '.jpg';
     cname.textContent = 'রঙ: ' + name;
     picked.textContent = name;
     const msg = 'আসসালামু আলাইকুম, আমি MOVA Kids Winter Jacket অর্ডার করতে চাই। রঙ: ' + name + ', দাম: ৳650।';
