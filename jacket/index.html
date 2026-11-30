@@ -150,7 +150,7 @@ header .back{color:#F8E9D4}
   <div class="allcolors">
     <h2>সব রঙ একসাথে</h2>
     <p>রাস্ট ব্রাউন, বেইজ, গোলাপি, মিন্ট, ধূসর, স্টিল ব্লু, নেভি — পছন্দের রঙটা বেছে নিন</p>
-    <img src="../images/wa-all.jpg" alt="MOVA Kids Jacket — সব রঙ">
+    <img src="../images/wa2/all-colors.jpg" alt="MOVA Kids Jacket — সব রঙ">
   </div>
 </div>
 
@@ -176,14 +176,17 @@ header .back{color:#F8E9D4}
 
 <script>
 const COLORS = [
-  ['wa-rust','রাস্ট ব্রাউন'],
-  ['wa-beige','বেইজ ক্রিম'],
-  ['wa-beige2','হালকা বেইজ'],
-  ['wa-pink','হালকা গোলাপি'],
-  ['wa-mint','মিন্ট সবুজ'],
-  ['wa-grey','হালকা ধূসর'],
-  ['wa-blue','স্টিল ব্লু'],
-  ['wa-navy','নেভি ব্লু — ভিতরের লাইনিং']
+  ['col-01','কালো'],
+  ['col-02','বেইজ ক্রিম'],
+  ['col-03','স্টিল ব্লু'],
+  ['col-04','রাস্ট ব্রাউন'],
+  ['col-05','ব্রিক রেড'],
+  ['col-06','হালকা ধূসর'],
+  ['col-07','টোপ বেইজ'],
+  ['col-08','হালকা আকাশি'],
+  ['col-09','রয়েল ব্লু'],
+  ['col-10','ল্যাভেন্ডার'],
+  ['col-11','সরষে হলুদ']
 ];
 const box = document.getElementById('colors');
 const main = document.getElementById('mainImg');
@@ -193,11 +196,11 @@ const btn = document.getElementById('orderBtn');
 COLORS.forEach(([file, name], i) => {
   const b = document.createElement('button');
   b.className = 'sw';
-  b.innerHTML = '<img loading="lazy" src="../images/wa/' + file + '.jpg" alt="' + name + '"><span>' + name + '</span>';
+  b.innerHTML = '<img loading="lazy" src="../images/wa2/' + file + '.jpg" alt="' + name + '"><span>' + name + '</span>';
   b.onclick = () => {
     document.querySelectorAll('.sw').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
-    main.src = '../images/wa/' + file + '.jpg';
+    main.src = '../images/wa2/' + file + '.jpg';
     cname.textContent = 'রঙ: ' + name;
     picked.textContent = '— ' + name;
     const msg = 'আসসালামু আলাইকুম, আমি MOVA Kids Winter Jacket অর্ডার করতে চাই। রঙ: ' + name + ', দাম: ৳৬৫০।';
