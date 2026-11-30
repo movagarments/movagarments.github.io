@@ -2,7 +2,64 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<script>if(/\/index\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\/index\.html$/,"/")+location.search+location.hash)}</script>
+
+<div class="omodal" id="omodal" aria-hidden="true">
+  <div class="obox">
+    <button class="oclose" id="oclose" type="button" aria-label="Close">✕</button>
+    <div class="okick">Order Now · অর্ডার করুন</div>
+    <h3 id="oproduct"></h3>
+    <div class="oprice" id="oprice"></div>
+    <label>আপনার নাম<input id="oname" type="text" placeholder="নাম লিখুন"></label>
+    <label>মোবাইল নম্বর<input id="ophone" type="tel" placeholder="01XXXXXXXXX"></label>
+    <label>সম্পূর্ণ ঠিকানা<textarea id="oaddr" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></label>
+    <label>সাইজ / বয়স<input id="osize" type="text" placeholder="যেমন: ৫ বছর / L"></label>
+    <label>পছন্দের রঙ<input id="ocolor" type="text" placeholder="রঙের নাম লিখুন"></label>
+    <button class="oconfirm" id="oconfirm" type="button">অর্ডার কনফার্ম করুন →</button>
+    <div class="onote">অর্ডারটি আমাদের WhatsApp এ পাঠানো হবে। বাকি টাকা Cash on Delivery.</div>
+  </div>
+</div>
+<script>if(/\/index\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\/index\.html$/,"/")+location.search+location.hash)}
+var omodal = document.getElementById("omodal"), oProd = "", oPrice = "";
+function openOrder(prod, price){
+  oProd = prod; oPrice = price;
+  document.getElementById("oproduct").textContent = prod;
+  document.getElementById("oprice").textContent = price ? ("দাম: " + price) : "";
+  omodal.classList.add("open"); omodal.setAttribute("aria-hidden","false");
+}
+function closeOrder(){ omodal.classList.remove("open"); omodal.setAttribute("aria-hidden","true"); }
+document.querySelectorAll(".card .ordnow").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var card = btn.closest(".card");
+    var bn = card.querySelector("h3").textContent.trim();
+    var en = card.querySelector(".en") ? card.querySelector(".en").textContent.trim() : "";
+    var pr = card.querySelector(".price") ? card.querySelector(".price").textContent.trim() : "";
+    openOrder(bn + (en ? " (" + en + ")" : ""), pr);
+  });
+});
+var fo = document.getElementById("featOrder");
+if (fo) fo.addEventListener("click", function(){ openOrder("বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)", "৳৬৫০"); });
+var po = document.getElementById("popOrder");
+if (po) po.addEventListener("click", function(){
+  var bn = document.getElementById("pbn").textContent.trim();
+  var en = document.getElementById("pen").textContent.trim();
+  var pr = document.getElementById("pprice").textContent.trim();
+  document.getElementById("pmodal").classList.remove("open");
+  openOrder(bn + (en ? " (" + en + ")" : ""), pr);
+});
+document.getElementById("oclose").addEventListener("click", closeOrder);
+omodal.addEventListener("click", function(e){ if (e.target === omodal) closeOrder(); });
+document.getElementById("oconfirm").addEventListener("click", function(){
+  var name = document.getElementById("oname").value.trim();
+  var phone = document.getElementById("ophone").value.trim();
+  var addr = document.getElementById("oaddr").value.trim();
+  var size = document.getElementById("osize").value.trim();
+  var color = document.getElementById("ocolor").value.trim();
+  if (!name || !phone || !addr){ alert("অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।"); return; }
+  var msg = "নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: " + oProd + "\nদাম: " + oPrice + "\n— — —\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + addr + "\nসাইজ/বয়স: " + (size || "-") + "\nরঙ: " + (color || "-");
+  window.open("https://wa.me/8801824569562?text=" + encodeURIComponent(msg), "_blank");
+  closeOrder();
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOVA — Move With Style | ফ্যাশন ফর বাংলাদেশ</title>
 <meta name="description" content="MOVA — Clothing for a More Meaningful Tomorrow. পুরুষ, নারী ও বাচ্চাদের ৪০+ ক্যাটাগরির ফ্যাশন, সারাদেশে হোম ডেলিভারি।">
@@ -225,6 +282,26 @@ section{padding:88px 22px 10px}
 footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:12.5px;color:#F3D3AC}
 .pbox{border-radius:10px}
 .pbox h3{font-family:'Hind Siliguri',sans-serif}
+
+/* ===== ORDER NOW + order form ===== */
+.ordnow{margin-top:13px;background:#A34E24;color:#F8E9D4;border:0;border-radius:999px;padding:12px 22px;font-family:'Hind Siliguri','Manrope',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .25s ease}
+.ordnow:hover{background:#4E0B04}
+.ordnow.light{background:#F8E9D4;color:#8A3E1B}
+.ordnow.light:hover{background:#FFFDF8}
+.card .ordnow{width:100%}
+.omodal{position:fixed;inset:0;z-index:90;background:rgba(43,16,4,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.omodal.open{display:flex}
+.obox{background:#FFFDF8;border-radius:12px;max-width:430px;width:100%;max-height:92vh;overflow:auto;padding:28px 26px;position:relative;box-shadow:0 30px 80px rgba(43,16,4,.35)}
+.oclose{position:absolute;top:12px;right:14px;background:none;border:0;font-size:19px;cursor:pointer;color:#8A3E1B}
+.okick{font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#B4552D}
+.obox h3{font-family:'Hind Siliguri',sans-serif;font-size:21px;font-weight:700;color:#431407;margin-top:8px}
+.oprice{font-family:'Hind Siliguri',sans-serif;font-weight:700;color:#A34E24;margin:4px 0 8px}
+.obox label{display:block;font-family:'Hind Siliguri',sans-serif;font-size:14.5px;font-weight:600;color:#5A3421;margin-top:13px}
+.obox input,.obox textarea{width:100%;margin-top:5px;padding:11px 13px;border:1.5px solid #E4CDB2;border-radius:8px;font-family:'Hind Siliguri',sans-serif;font-size:15.5px;background:#fff;color:#2A1503;box-sizing:border-box}
+.obox input:focus,.obox textarea:focus{outline:none;border-color:#A34E24}
+.oconfirm{width:100%;margin-top:20px;background:#A34E24;color:#F8E9D4;border:0;border-radius:999px;padding:15px;font-family:'Hind Siliguri',sans-serif;font-size:16.5px;font-weight:700;cursor:pointer}
+.oconfirm:hover{background:#4E0B04}
+.onote{margin-top:12px;font-size:13px;color:#8A6A52;font-family:'Hind Siliguri',sans-serif;text-align:center}
 </style>
 </head>
 <body>
@@ -272,6 +349,7 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       
       <div class="price"><small style="display:block;font-size:13.5px;letter-spacing:.22em;opacity:.75;font-weight:700">OFFER PRICE · অফার প্রাইস</small>৳৬৫০ <s>৳৮৫০</s></div>
       <a href="jacket/" style="display:inline-block;margin-left:12px;font-weight:700;color:var(--terra);border-bottom:2px solid var(--terra);padding-bottom:2px">সব রঙগুলো দেখুন →</a>
+      <button class="ordnow light" id="featOrder" type="button" style="margin-left:12px">Order Now · অর্ডার করুন</button>
     </div>
   </div>
 </div>
@@ -288,7 +366,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>পাঞ্জাবি</h3>
         <div class="en">Panjabi</div>
-        <div class="price">৳১,২৫০</div>
+        <div class="price">৳৯৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -296,7 +375,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>শার্ট</h3>
         <div class="en">Shirt</div>
-        <div class="price">৳৮৫০</div>
+        <div class="price">৳৬৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -304,7 +384,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>টি-শার্ট</h3>
         <div class="en">T-Shirt</div>
-        <div class="price">৳৪৫০</div>
+        <div class="price">৳৩৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -312,7 +393,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>পোলো শার্ট</h3>
         <div class="en">Polo Shirt</div>
-        <div class="price">৳৬৫০</div>
+        <div class="price">৳৪৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -320,7 +402,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>জিন্স</h3>
         <div class="en">Jeans</div>
-        <div class="price">৳১,১৫০</div>
+        <div class="price">৳৮৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -328,7 +411,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ফরমাল প্যান্ট</h3>
         <div class="en">Formal Pant</div>
-        <div class="price">৳৯৫০</div>
+        <div class="price">৳৭৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -336,7 +420,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ব্লেজার</h3>
         <div class="en">Blazer</div>
-        <div class="price">৳২,৯৫০</div>
+        <div class="price">৳২,২৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -344,7 +429,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>স্যুট</h3>
         <div class="en">Suit</div>
-        <div class="price">৳৪,৯৫০</div>
+        <div class="price">৳৩,৭৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -352,7 +438,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>হুডি</h3>
         <div class="en">Hoodie</div>
-        <div class="price">৳৯৫০</div>
+        <div class="price">৳৭৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -360,7 +447,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>জ্যাকেট</h3>
         <div class="en">Jacket</div>
-        <div class="price">৳১,৪৫০</div>
+        <div class="price">৳১,০৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -368,7 +456,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>সোয়েটার</h3>
         <div class="en">Sweater</div>
-        <div class="price">৳৮৫০</div>
+        <div class="price">৳৬৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -376,7 +465,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ট্র্যাকস্যুট</h3>
         <div class="en">Tracksuit</div>
-        <div class="price">৳১,২৫০</div>
+        <div class="price">৳৯৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -384,7 +474,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>কার্গো প্যান্ট</h3>
         <div class="en">Cargo Pant</div>
-        <div class="price">৳৯৫০</div>
+        <div class="price">৳৭৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -392,7 +483,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>কাবলি সেট</h3>
         <div class="en">Kabli Set</div>
-        <div class="price">৳১,৮৫০</div>
+        <div class="price">৳১,৩৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
   </div>
@@ -409,7 +501,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>শাড়ি</h3>
         <div class="en">Saree</div>
-        <div class="price">৳১,৮৫০</div>
+        <div class="price">৳১,৩৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -417,7 +510,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>সালোয়ার কামিজ</h3>
         <div class="en">Salwar Kameez</div>
-        <div class="price">৳১,৪৫০</div>
+        <div class="price">৳১,০৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -425,7 +519,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>কুর্তি</h3>
         <div class="en">Kurti</div>
-        <div class="price">৳৮৫০</div>
+        <div class="price">৳৬৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -433,7 +528,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>গাউন</h3>
         <div class="en">Gown</div>
-        <div class="price">৳২,৪৫০</div>
+        <div class="price">৳১,৮৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -441,7 +537,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>লেহেঙ্গা</h3>
         <div class="en">Lehenga</div>
-        <div class="price">৳৩,৯৫০</div>
+        <div class="price">৳২,৯৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -449,7 +546,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>হিজাব</h3>
         <div class="en">Hijab</div>
-        <div class="price">৳৩৫০</div>
+        <div class="price">৳২৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -457,7 +555,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>আবায়া</h3>
         <div class="en">Abaya</div>
-        <div class="price">৳১,৯৫০</div>
+        <div class="price">৳১,৪৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -465,7 +564,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>টপস</h3>
         <div class="en">Tops</div>
-        <div class="price">৳৬৫০</div>
+        <div class="price">৳৪৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -473,7 +573,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>স্কার্ট</h3>
         <div class="en">Skirt</div>
-        <div class="price">৳৯৫০</div>
+        <div class="price">৳৭৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -481,7 +582,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>মেয়েদের জিন্স</h3>
         <div class="en">Women's Jeans</div>
-        <div class="price">৳১,০৫০</div>
+        <div class="price">৳৮৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -489,7 +591,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>লাউঞ্জওয়্যার</h3>
         <div class="en">Loungewear</div>
-        <div class="price">৳৭৫০</div>
+        <div class="price">৳৫৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -497,7 +600,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>শাল ও চাদর</h3>
         <div class="en">Shawl</div>
-        <div class="price">৳৬৫০</div>
+        <div class="price">৳৪৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
   </div>
@@ -515,6 +619,7 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
         <h3><a href="jacket/">কিডস জ্যাকেট</a></h3>
         <div class="en">Kids Jacket</div>
         <div style="margin-top:6px;font-size:17px;font-weight:700">৳৬৫০ <s style="opacity:.5;font-weight:500;font-size:14px">৳৮৫০</s></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -522,7 +627,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>বেবি ড্রেস</h3>
         <div class="en">Baby Dress</div>
-        <div class="price">৳৬৫০</div>
+        <div class="price">৳৪৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -530,7 +636,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>কিডস টি-শার্ট</h3>
         <div class="en">Kids T-Shirt</div>
-        <div class="price">৳৩৫০</div>
+        <div class="price">৳২৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -538,7 +645,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>মেয়েদের ফ্রক</h3>
         <div class="en">Girls Frock</div>
-        <div class="price">৳৭৫০</div>
+        <div class="price">৳৫৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -546,7 +654,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>কিডস সেট</h3>
         <div class="en">Kids Set</div>
-        <div class="price">৳৭৫০</div>
+        <div class="price">৳৫৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -554,7 +663,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>কিডস পাঞ্জাবি</h3>
         <div class="en">Kids Panjabi</div>
-        <div class="price">৳৬৫০</div>
+        <div class="price">৳৪৫০</div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
   </div>
@@ -571,7 +681,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ঈদ কালেকশন</h3>
         <div class="en">Eid Collection</div>
-        <div class="price">৳১,৪৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳১,০৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -579,7 +690,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ওয়েডিং কালেকশন</h3>
         <div class="en">Wedding Collection</div>
-        <div class="price">৳২,৯৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳২,২৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -587,7 +699,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>উইন্টার কালেকশন</h3>
         <div class="en">Winter Collection</div>
-        <div class="price">৳৯৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳৭৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -595,7 +708,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>সামার কালেকশন</h3>
         <div class="en">Summer Collection</div>
-        <div class="price">৳৪৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳৩৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -603,7 +717,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ডেনিম কালেকশন</h3>
         <div class="en">Denim Collection</div>
-        <div class="price">৳১,০৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳৮৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -611,7 +726,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>স্পোর্টসওয়্যার</h3>
         <div class="en">Sportswear</div>
-        <div class="price">৳৭৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳৫৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -619,7 +735,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>ফরমাল ওয়্যার</h3>
         <div class="en">Formal Wear</div>
-        <div class="price">৳২,৪৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳১,৮৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
     <article class="card">
@@ -627,7 +744,8 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="tx">
         <h3>নিউ অ্যারাইভাল</h3>
         <div class="en">New Arrival</div>
-        <div class="price">৳৬৫০ <small>থেকে শুরু</small></div>
+        <div class="price">৳৪৫০ <small>থেকে শুরু</small></div>
+        <button class="ordnow" type="button">Order Now · অর্ডার করুন</button>
       </div>
     </article>
   </div>
@@ -674,6 +792,7 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
       <div class="pdots"><i style="background:#D7263D"></i><i style="background:#F49AC1"></i><i style="background:#F2C230"></i><i style="background:#E67E22"></i><i style="background:#B4552D"></i><i style="background:#2E9E5B"></i><i style="background:#56A8D8"></i><i style="background:#1F3A5F"></i><i style="background:#8E44AD"></i><i style="background:#6E1423"></i><i style="background:#2E2E2E"></i><i style="background:#FFFFFF"></i><i style="background:#D9C7A7"></i></div>
       <div style="font-size:13.5px;opacity:.7">রঙ ও ডিজাইন আরও আছে</div>
       <div class="pprice" id="pprice"></div>
+      <button class="ordnow" id="popOrder" type="button">Order Now · অর্ডার করুন</button>
       <div style="margin-top:10px;font-size:13.5px;opacity:.65;text-align:center">দাম ও অফার জানতে মেসেজ করুন</div>
     </div>
   </div>
