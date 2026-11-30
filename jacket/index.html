@@ -2,7 +2,27 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<script>if(/\/index\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\/index\.html$/,"/")+location.search+location.hash)}</script>
+<script>if(/\/index\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\/index\.html$/,"/")+location.search+location.hash)}
+const omodal = document.getElementById('omodal');
+btn.addEventListener('click', () => {
+  const pk = picked.textContent.replace(/^—\s*/, '').trim();
+  if (pk) document.getElementById('ocolor').value = pk;
+  omodal.classList.add('open');
+});
+document.getElementById('oclose').addEventListener('click', () => omodal.classList.remove('open'));
+omodal.addEventListener('click', e => { if (e.target === omodal) omodal.classList.remove('open'); });
+document.getElementById('oconfirm').addEventListener('click', () => {
+  const name = document.getElementById('oname').value.trim();
+  const phone = document.getElementById('ophone').value.trim();
+  const addr = document.getElementById('oaddr').value.trim();
+  const size = document.getElementById('osize').value.trim();
+  const color = document.getElementById('ocolor').value.trim();
+  if (!name || !phone || !addr){ alert('অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।'); return; }
+  const msg = 'নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)\nদাম: ৳৬৫০\n— — —\nনাম: ' + name + '\nমোবাইল: ' + phone + '\nঠিকানা: ' + addr + '\nবয়স/সাইজ: ' + (size || '-') + '\nরঙ: ' + (color || '-');
+  window.open('https://wa.me/8801824569562?text=' + encodeURIComponent(msg), '_blank');
+  omodal.classList.remove('open');
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kids Winter Jacket — বাচ্চাদের শীতের জ্যাকেট | MOVA</title>
 <meta name="description" content="MOVA Kids Hooded Padding Jacket — ১৫টি সুন্দর রঙ, সাইজ ২–১২ বছর, অফার প্রাইস ৳৬৫০ (আগের দাম ৳৮৫০)। সারাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি।">
@@ -69,6 +89,22 @@ h1{font-family:'Manrope','Hind Siliguri',sans-serif;font-weight:800;letter-spaci
 .wa-btn{border-radius:999px;font-family:'Manrope','Hind Siliguri',sans-serif;letter-spacing:.08em}
 .viewer img{border-radius:8px}
 header .back{color:#F8E9D4}
+
+.wa-btn{background:#A34E24;box-shadow:0 12px 26px rgba(163,78,36,.3)}
+.wa-btn:hover{background:#4E0B04}
+.omodal{position:fixed;inset:0;z-index:90;background:rgba(43,16,4,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.omodal.open{display:flex}
+.obox{background:#FFFDF8;border-radius:12px;max-width:430px;width:100%;max-height:92vh;overflow:auto;padding:28px 26px;position:relative;box-shadow:0 30px 80px rgba(43,16,4,.35);text-align:left}
+.oclose{position:absolute;top:12px;right:14px;background:none;border:0;font-size:19px;cursor:pointer;color:#8A3E1B}
+.okick{font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#B4552D}
+.obox h3{font-family:'Hind Siliguri',sans-serif;font-size:20px;font-weight:700;color:#431407;margin-top:8px}
+.oprice{font-family:'Hind Siliguri',sans-serif;font-weight:700;color:#A34E24;margin:4px 0 8px}
+.obox label{display:block;font-family:'Hind Siliguri',sans-serif;font-size:14.5px;font-weight:600;color:#5A3421;margin-top:13px}
+.obox input,.obox textarea{width:100%;margin-top:5px;padding:11px 13px;border:1.5px solid #E4CDB2;border-radius:8px;font-family:'Hind Siliguri',sans-serif;font-size:15.5px;background:#fff;color:#2A1503;box-sizing:border-box}
+.obox input:focus,.obox textarea:focus{outline:none;border-color:#A34E24}
+.oconfirm{width:100%;margin-top:20px;background:#A34E24;color:#F8E9D4;border:0;border-radius:999px;padding:15px;font-family:'Hind Siliguri',sans-serif;font-size:16.5px;font-weight:700;cursor:pointer}
+.oconfirm:hover{background:#4E0B04}
+.onote{margin-top:12px;font-size:13px;color:#8A6A52;font-family:'Hind Siliguri',sans-serif;text-align:center}
 </style>
 </head>
 <body>
@@ -106,7 +142,7 @@ header .back{color:#F8E9D4}
       <div class="lbl">বৈশিষ্ট্য</div>
       
 
-      <a class="wa-btn" id="orderBtn" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন — ৳৬৫০</a>
+      <button class="wa-btn" id="orderBtn" type="button">Order Now · অর্ডার করুন — ৳৬৫০</button>
       
     </div>
   </div>
@@ -122,7 +158,21 @@ header .back{color:#F8E9D4}
   MOVA — Move With Style · WhatsApp: 01824-569562 · movafashion@gmail.com · <a href="../" style="text-decoration:underline">movafashion.github.io</a>
 </footer>
 
-<a class="wa-float" href="https://wa.me/8801824569562" target="_blank" rel="noopener">💬 অর্ডার করুন</a>
+<div class="omodal" id="omodal" aria-hidden="true">
+  <div class="obox">
+    <button class="oclose" id="oclose" type="button" aria-label="Close">✕</button>
+    <div class="okick">Order Now · অর্ডার করুন</div>
+    <h3>বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)</h3>
+    <div class="oprice">দাম: ৳৬৫০</div>
+    <label>আপনার নাম<input id="oname" type="text" placeholder="নাম লিখুন"></label>
+    <label>মোবাইল নম্বর<input id="ophone" type="tel" placeholder="01XXXXXXXXX"></label>
+    <label>সম্পূর্ণ ঠিকানা<textarea id="oaddr" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></label>
+    <label>বাচ্চার বয়স / সাইজ<input id="osize" type="text" placeholder="যেমন: ৫ বছর"></label>
+    <label>পছন্দের রঙ<input id="ocolor" type="text" placeholder="রঙের নাম"></label>
+    <button class="oconfirm" id="oconfirm" type="button">অর্ডার কনফার্ম করুন →</button>
+    <div class="onote">অর্ডারটি আমাদের WhatsApp এ পাঠানো হবে। বাকি টাকা Cash on Delivery.</div>
+  </div>
+</div>
 
 <script>
 const COLORS = [
