@@ -122,6 +122,45 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
 .pdots i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25)}
 .px{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border:none;border-radius:50%;background:rgba(250,245,236,.95);color:var(--brown);font-size:17px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 @media(max-width:700px){.pbox{grid-template-columns:1fr}.pbox .pimg{min-height:250px;max-height:44vh}}
+
+/* ===== 2026 UPGRADE: modern editorial (Zara/Veiled/Twelve style) ===== */
+body{background:linear-gradient(180deg,#FBF7EF 0%,var(--cream) 340px)}
+::selection{background:var(--terra2);color:#fff}
+header{background:rgba(250,245,236,.82);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid rgba(78,11,4,.08)}
+.hwrap{padding:12px 22px}
+.logo{letter-spacing:.34em}
+nav{gap:30px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+nav a{position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--terra2);transition:width .35s ease}
+nav a:hover::after{width:100%}
+.hero{height:min(94vh,820px)}
+.slide.on img{animation:kb 7.5s ease forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero-copy h1{font-size:clamp(44px,8vw,96px);letter-spacing:.18em}
+.shop-btn{letter-spacing:.22em;text-transform:uppercase;font-size:13.5px;padding:15px 40px;transition:all .3s ease}
+.shop-btn:hover{background:var(--ink);color:var(--cream)}
+section{padding:96px 22px 10px;max-width:1360px}
+.sec-head{margin-bottom:44px}
+.sec-head h2{font-size:clamp(34px,5vw,58px)}
+.sec-head::after{content:"";display:block;width:56px;height:2px;background:var(--terra2);margin:20px auto 0;border-radius:2px}
+.grid{gap:22px}
+.card{border:1px solid rgba(78,11,4,.07);border-radius:22px;box-shadow:0 2px 10px rgba(78,11,4,.04)}
+.card:hover{transform:translateY(-7px);box-shadow:0 26px 48px rgba(78,11,4,.16)}
+.card .ph img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.1)}
+.card .tx{padding:18px 18px 20px}
+.card h3{font-family:'Fraunces',serif;font-size:21px;font-weight:600}
+.card .price{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin-top:8px}
+.card .price small{font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:500;opacity:.6}
+.card .ord{margin-top:12px;border:1.5px solid #128C4B;border-radius:999px;padding:7px 16px;font-size:13.5px;transition:all .3s ease}
+.card .ord:hover{background:#128C4B;color:#fff;text-decoration:none}
+.featured{border-radius:30px;background:linear-gradient(135deg,#4E0B04 0%,#6d1710 55%,#8a2b18 100%)}
+.pbox{border-radius:26px}
+.pbox .pprice{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--ink);margin-top:16px}
+.pbox .pprice small{font-family:'Hind Siliguri',sans-serif;font-size:14px;font-weight:500;opacity:.6}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:720px){section{padding:64px 14px 8px}}
 </style>
 </head>
 <body>
@@ -184,6 +223,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>পাঞ্জাবি</h3>
         <div class="en">Panjabi</div>
+        <div class="price">৳১,২৫০</div>
         <a class="ord wa-order" data-item="পাঞ্জাবি (Panjabi)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -192,6 +232,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>শার্ট</h3>
         <div class="en">Shirt</div>
+        <div class="price">৳৮৫০</div>
         <a class="ord wa-order" data-item="শার্ট (Shirt)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -200,6 +241,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>টি-শার্ট</h3>
         <div class="en">T-Shirt</div>
+        <div class="price">৳৪৫০</div>
         <a class="ord wa-order" data-item="টি-শার্ট (T-Shirt)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -208,6 +250,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>পোলো শার্ট</h3>
         <div class="en">Polo Shirt</div>
+        <div class="price">৳৬৫০</div>
         <a class="ord wa-order" data-item="পোলো শার্ট (Polo Shirt)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -216,6 +259,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>জিন্স</h3>
         <div class="en">Jeans</div>
+        <div class="price">৳১,১৫০</div>
         <a class="ord wa-order" data-item="জিন্স (Jeans)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -224,6 +268,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ফরমাল প্যান্ট</h3>
         <div class="en">Formal Pant</div>
+        <div class="price">৳৯৫০</div>
         <a class="ord wa-order" data-item="ফরমাল প্যান্ট (Formal Pant)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -232,6 +277,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ব্লেজার</h3>
         <div class="en">Blazer</div>
+        <div class="price">৳২,৯৫০</div>
         <a class="ord wa-order" data-item="ব্লেজার (Blazer)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -240,6 +286,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>স্যুট</h3>
         <div class="en">Suit</div>
+        <div class="price">৳৪,৯৫০</div>
         <a class="ord wa-order" data-item="স্যুট (Suit)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -248,6 +295,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>হুডি</h3>
         <div class="en">Hoodie</div>
+        <div class="price">৳৯৫০</div>
         <a class="ord wa-order" data-item="হুডি (Hoodie)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -256,6 +304,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>জ্যাকেট</h3>
         <div class="en">Jacket</div>
+        <div class="price">৳১,৪৫০</div>
         <a class="ord wa-order" data-item="জ্যাকেট (Jacket)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -264,6 +313,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>সোয়েটার</h3>
         <div class="en">Sweater</div>
+        <div class="price">৳৮৫০</div>
         <a class="ord wa-order" data-item="সোয়েটার (Sweater)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -272,6 +322,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ট্র্যাকস্যুট</h3>
         <div class="en">Tracksuit</div>
+        <div class="price">৳১,২৫০</div>
         <a class="ord wa-order" data-item="ট্র্যাকস্যুট (Tracksuit)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -280,6 +331,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>লুঙ্গি</h3>
         <div class="en">Lungi</div>
+        <div class="price">৳৩৫০</div>
         <a class="ord wa-order" data-item="লুঙ্গি (Lungi)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -288,6 +340,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>কাবলি সেট</h3>
         <div class="en">Kabli Set</div>
+        <div class="price">৳১,৮৫০</div>
         <a class="ord wa-order" data-item="কাবলি সেট (Kabli Set)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -305,6 +358,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>শাড়ি</h3>
         <div class="en">Saree</div>
+        <div class="price">৳১,৮৫০</div>
         <a class="ord wa-order" data-item="শাড়ি (Saree)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -313,6 +367,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>সালোয়ার কামিজ</h3>
         <div class="en">Salwar Kameez</div>
+        <div class="price">৳১,৪৫০</div>
         <a class="ord wa-order" data-item="সালোয়ার কামিজ (Salwar Kameez)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -321,6 +376,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>কুর্তি</h3>
         <div class="en">Kurti</div>
+        <div class="price">৳৮৫০</div>
         <a class="ord wa-order" data-item="কুর্তি (Kurti)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -329,6 +385,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>গাউন</h3>
         <div class="en">Gown</div>
+        <div class="price">৳২,৪৫০</div>
         <a class="ord wa-order" data-item="গাউন (Gown)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -337,6 +394,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>লেহেঙ্গা</h3>
         <div class="en">Lehenga</div>
+        <div class="price">৳৩,৯৫০</div>
         <a class="ord wa-order" data-item="লেহেঙ্গা (Lehenga)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -345,6 +403,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>হিজাব</h3>
         <div class="en">Hijab</div>
+        <div class="price">৳৩৫০</div>
         <a class="ord wa-order" data-item="হিজাব (Hijab)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -353,6 +412,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>আবায়া</h3>
         <div class="en">Abaya</div>
+        <div class="price">৳১,৯৫০</div>
         <a class="ord wa-order" data-item="আবায়া (Abaya)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -361,6 +421,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>টপস</h3>
         <div class="en">Tops</div>
+        <div class="price">৳৬৫০</div>
         <a class="ord wa-order" data-item="টপস (Tops)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -369,6 +430,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>স্কার্ট</h3>
         <div class="en">Skirt</div>
+        <div class="price">৳৯৫০</div>
         <a class="ord wa-order" data-item="স্কার্ট (Skirt)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -377,6 +439,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>মেয়েদের জিন্স</h3>
         <div class="en">Women's Jeans</div>
+        <div class="price">৳১,০৫০</div>
         <a class="ord wa-order" data-item="মেয়েদের জিন্স (Women's Jeans)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -385,6 +448,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>লাউঞ্জওয়্যার</h3>
         <div class="en">Loungewear</div>
+        <div class="price">৳৭৫০</div>
         <a class="ord wa-order" data-item="লাউঞ্জওয়্যার (Loungewear)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -393,6 +457,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>শাল ও চাদর</h3>
         <div class="en">Shawl</div>
+        <div class="price">৳৬৫০</div>
         <a class="ord wa-order" data-item="শাল ও চাদর (Shawl)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -419,6 +484,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>বেবি ড্রেস</h3>
         <div class="en">Baby Dress</div>
+        <div class="price">৳৬৫০</div>
         <a class="ord wa-order" data-item="বেবি ড্রেস (Baby Dress)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -427,6 +493,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>কিডস টি-শার্ট</h3>
         <div class="en">Kids T-Shirt</div>
+        <div class="price">৳৩৫০</div>
         <a class="ord wa-order" data-item="কিডস টি-শার্ট (Kids T-Shirt)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -435,6 +502,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>মেয়েদের ফ্রক</h3>
         <div class="en">Girls Frock</div>
+        <div class="price">৳৭৫০</div>
         <a class="ord wa-order" data-item="মেয়েদের ফ্রক (Girls Frock)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -443,6 +511,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>স্কুল ইউনিফর্ম</h3>
         <div class="en">School Uniform</div>
+        <div class="price">৳৮৫০</div>
         <a class="ord wa-order" data-item="স্কুল ইউনিফর্ম (School Uniform)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -451,6 +520,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>কিডস পাঞ্জাবি</h3>
         <div class="en">Kids Panjabi</div>
+        <div class="price">৳৬৫০</div>
         <a class="ord wa-order" data-item="কিডস পাঞ্জাবি (Kids Panjabi)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -468,6 +538,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ঈদ কালেকশন</h3>
         <div class="en">Eid Collection</div>
+        <div class="price">৳১,৪৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="ঈদ কালেকশন (Eid Collection)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -476,6 +547,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ওয়েডিং কালেকশন</h3>
         <div class="en">Wedding Collection</div>
+        <div class="price">৳২,৯৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="ওয়েডিং কালেকশন (Wedding Collection)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -484,6 +556,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>উইন্টার কালেকশন</h3>
         <div class="en">Winter Collection</div>
+        <div class="price">৳৯৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="উইন্টার কালেকশন (Winter Collection)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -492,6 +565,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>সামার কালেকশন</h3>
         <div class="en">Summer Collection</div>
+        <div class="price">৳৪৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="সামার কালেকশন (Summer Collection)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -500,6 +574,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ডেনিম কালেকশন</h3>
         <div class="en">Denim Collection</div>
+        <div class="price">৳১,০৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="ডেনিম কালেকশন (Denim Collection)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -508,6 +583,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>স্পোর্টসওয়্যার</h3>
         <div class="en">Sportswear</div>
+        <div class="price">৳৭৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="স্পোর্টসওয়্যার (Sportswear)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -516,6 +592,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>ফরমাল ওয়্যার</h3>
         <div class="en">Formal Wear</div>
+        <div class="price">৳২,৪৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="ফরমাল ওয়্যার (Formal Wear)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -524,6 +601,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <div class="tx">
         <h3>নিউ অ্যারাইভাল</h3>
         <div class="en">New Arrival</div>
+        <div class="price">৳৬৫০ <small>থেকে শুরু</small></div>
         <a class="ord wa-order" data-item="নিউ অ্যারাইভাল (New Arrival)" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন →</a>
       </div>
     </article>
@@ -570,6 +648,7 @@ footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
       <p>স্টকে অনেক রঙ ও ডিজাইন আছে — পছন্দেরটা দেখতে WhatsApp এ মেসেজ করুন, ছবি পাঠিয়ে দেব। সারাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি সুবিধা।</p>
       <div class="pdots"><i style="background:#D7263D"></i><i style="background:#F49AC1"></i><i style="background:#F2C230"></i><i style="background:#E67E22"></i><i style="background:#B4552D"></i><i style="background:#2E9E5B"></i><i style="background:#56A8D8"></i><i style="background:#1F3A5F"></i><i style="background:#8E44AD"></i><i style="background:#6E1423"></i><i style="background:#2E2E2E"></i><i style="background:#FFFFFF"></i><i style="background:#D9C7A7"></i></div>
       <div style="font-size:13.5px;opacity:.7">রঙ ও ডিজাইন আরও আছে</div>
+      <div class="pprice" id="pprice"></div>
       <a class="wa-btn" id="porder" href="#" target="_blank" rel="noopener" style="margin-top:20px">WhatsApp এ অর্ডার করুন</a>
       <div style="margin-top:10px;font-size:13.5px;opacity:.65;text-align:center">দাম ও অফার জানতে মেসেজ করুন</div>
     </div>
@@ -615,6 +694,8 @@ document.querySelectorAll(".card").forEach(function(card){
     document.getElementById("pimg").src = img.src;
     document.getElementById("pbn").textContent = bn;
     document.getElementById("pen").textContent = en;
+    var pr = card.querySelector(".price");
+    document.getElementById("pprice").innerHTML = pr ? pr.innerHTML : "";
     var msg = "আসসালামু আলাইকুম! MOVA থেকে " + bn + " (" + en + ") সম্পর্কে জানতে ও অর্ডার করতে চাই।";
     document.getElementById("porder").href = "https://wa.me/8801824569562?text=" + encodeURIComponent(msg);
     pmodal.classList.add("open");
@@ -623,6 +704,8 @@ document.querySelectorAll(".card").forEach(function(card){
 document.getElementById("pclose").addEventListener("click", function(){ pmodal.classList.remove("open"); });
 pmodal.addEventListener("click", function(e){ if (e.target === pmodal) pmodal.classList.remove("open"); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") pmodal.classList.remove("open"); });
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .08});
+document.querySelectorAll(".card, .sec-head, .featured, .story").forEach(function(el){ el.classList.add("rv"); io.observe(el); });
 </script>
 </body>
 </html>
