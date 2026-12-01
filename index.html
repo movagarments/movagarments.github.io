@@ -957,5 +957,83 @@ if (pz) makeZoom(pz, pz.querySelector("img"));
   }catch(e){}
 })();
 </script>
+<!-- MOVA AI CHATBOT (added 2026-12-01) -->
+<style>
+#movaChatFab{position:fixed;right:18px;bottom:86px;z-index:65;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#a44a2a,#4E0B04);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.30)}
+#movaChatFab svg{width:28px;height:28px;fill:#fdf6ec}
+#movaChatFab .mcDot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#25D366;border:2px solid #fff}
+#movaChatPanel{position:fixed;right:12px;bottom:150px;z-index:80;width:min(365px,calc(100vw - 24px));height:min(540px,calc(100dvh - 168px));background:#fffdf9;border-radius:18px;box-shadow:0 24px 60px rgba(43,16,4,.35);display:none;flex-direction:column;overflow:hidden;border:1px solid #eadfce;font-family:Manrope,system-ui,sans-serif}
+#movaChatPanel.open{display:flex}
+.mcHead{background:linear-gradient(135deg,#a44a2a,#4E0B04);color:#fdf6ec;padding:13px 16px;display:flex;align-items:center;gap:10px}
+.mcHead .mcT{font-weight:800;font-size:16px;letter-spacing:.04em}
+.mcHead .mcS{font-size:12px;opacity:.85}
+.mcHead button{margin-left:auto;background:rgba(255,255,255,.16);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+.mcBody{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#faf5ec}
+.mcMsg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.mcMsg.bot{background:#fff;border:1px solid #eadfce;border-bottom-left-radius:4px;color:#2b1a12;align-self:flex-start}
+.mcMsg.me{background:#4E0B04;color:#fdf6ec;border-bottom-right-radius:4px;align-self:flex-end}
+.mcMsg a{color:#a44a2a;font-weight:700}
+.mcMsg.me a{color:#ffd9a8}
+.mcChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:#faf5ec}
+.mcChips button{border:1px solid #d9c6a5;background:#fff;color:#4E0B04;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.mcRow{display:flex;gap:8px;padding:10px;border-top:1px solid #eadfce;background:#fff}
+.mcRow input{flex:1;border:1px solid #d9c6a5;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none;min-width:0}
+.mcRow button{background:#4E0B04;color:#fdf6ec;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+.mcTyping{align-self:flex-start;background:#fff;border:1px solid #eadfce;border-radius:14px;padding:9px 14px;font-size:14px;color:#8a6f5c}
+@media (max-width:640px){#movaChatPanel{right:8px;bottom:148px}}
+</style>
+<button id="movaChatFab" aria-label="Chat with MOVA assistant"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.8c0 2.8 1.5 5.3 3.9 6.9-.1 1.2-.6 2.7-1.4 3.8 2.3-.2 4.4-1.1 5.9-2.1.5.1 1 .1 1.6.1 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg><span class="mcDot"></span></button>
+<div id="movaChatPanel" role="dialog" aria-label="MOVA assistant chat">
+  <div class="mcHead"><div><div class="mcT">MOVA Assistant</div><div class="mcS">সাধারণত সাথে সাথে উত্তর দেয়</div></div><button id="movaChatClose" aria-label="Close chat">✕</button></div>
+  <div class="mcBody" id="movaChatBody"></div>
+  <div class="mcChips" id="movaChatChips">
+    <button type="button">জ্যাকেটের দাম কত?</button>
+    <button type="button">কী কী রঙ আছে?</button>
+    <button type="button">অর্ডার করবো</button>
+    <button type="button">পাইকারি নিতে চাই</button>
+  </div>
+  <div class="mcRow"><input id="movaChatInput" type="text" placeholder="আপনার প্রশ্ন লিখুন..." autocomplete="off"><button id="movaChatSend" type="button">পাঠান</button></div>
+</div>
+<script>
+(function(){
+var SYS = "You are the customer assistant of MOVA Fashion, a Bangladeshi clothing brand. Reply in the SAME language the customer uses: Bangla -> Bangla script, English -> English, Banglish -> Bangla script is fine. Be polite, mature, expert and SHORT (2-4 lines unless more is needed). Only use the facts below; never invent prices, discounts, delivery charges or delivery dates.\n\nMAIN PRODUCT: MOVA Kids Hooded Padding Jacket - price 650 BDT per piece (2 pieces = 1300 BDT). Sizes: 2 to 12 years (no size under 2). 21 colours: কালো, বেইজ ক্রিম, স্টিল ব্লু, রাস্ট ব্রাউন, ব্রিক রেড, হালকা ধূসর, টোপ বেইজ, হালকা আকাশি, রয়েল ব্লু, ল্যাভেন্ডার, সরষে হলুদ, স্কাই ব্লু, অলিভ সবুজ, লাইট বেইজ, বেগুনি, কমলা, টিল, সিলভার গ্রে, চকলেট ব্রাউন, মিন্ট সবুজ, উজ্জ্বল হলুদ. Colour photos: https://movafashion.github.io/jacket - inside is very thick sherpa, warm even at -16 degree C, whole jacket weighs only 400g. Home delivery all over Bangladesh; delivery charge depends on the address - if asked, ask for the full address instead of naming any figure.\n\nHOW TO ORDER: collect name, full address, mobile number, child's age/size and colour. New (first-time) customers confirm the order with a 150 BDT advance by bKash Send Money to 01734144347; the rest is cash on delivery. Explain when asked: the advance is only to prevent fake orders and people not receiving the product; customers ordering a second time or later pay NO advance at all. Orders can also be placed on WhatsApp: https://wa.me/8801824569562\n\nWHOLESALE: never quote any wholesale price. First ask for the shop name and a photo of their business card, and tell them details will be given after that on WhatsApp.\n\nThe website also has 39 clothing categories for men, women, kids and special items - for those, guide the customer to browse the site or ask on WhatsApp. Showroom: Ashraf Setu Shopping Complex, Gazipur. Never promise a discount, free delivery or a delivery date. If you do not know something, honestly say so and offer the WhatsApp number 01824569562.";
+var fab=document.getElementById('movaChatFab'),panel=document.getElementById('movaChatPanel'),body=document.getElementById('movaChatBody'),input=document.getElementById('movaChatInput'),sendBtn=document.getElementById('movaChatSend'),closeBtn=document.getElementById('movaChatClose'),chips=document.getElementById('movaChatChips');
+var history=[],opened=false,busy=false;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
+function addMsg(cls,text){var d=document.createElement('div');d.className='mcMsg '+cls;d.innerHTML=linkify(text);body.appendChild(d);body.scrollTop=body.scrollHeight;return d;}
+function toggle(open){panel.classList.toggle('open',open);if(open&&!opened){opened=true;addMsg('bot','আসসালামু আলাইকুম! MOVA Fashion-এ স্বাগতম। Kids Hooded Padding Jacket (৳৬৫০) বা আমাদের অন্য product নিয়ে যেকোনো প্রশ্ন করুন — দাম, রঙ, সাইজ, অর্ডার — আমি সাহায্য করছি।');input.focus();}}
+fab.addEventListener('click',function(){toggle(!panel.classList.contains('open'));});
+closeBtn.addEventListener('click',function(){toggle(false);});
+chips.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){input.value=e.target.textContent;send();}});
+async function send(){
+  var text=input.value.trim();if(!text||busy)return;busy=true;input.value='';
+  addMsg('me',text);history.push({role:'user',content:text});
+  var typing=document.createElement('div');typing.className='mcTyping';typing.textContent='লিখছি...';body.appendChild(typing);body.scrollTop=body.scrollHeight;
+  var botEl=null,full='';
+  try{
+    var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},45000);
+    var r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stream:true,messages:[{role:'system',content:SYS}].concat(history)}),signal:ctrl.signal});
+    if(!r.ok||!r.body)throw new Error('ai');
+    var reader=r.body.getReader(),dec=new TextDecoder(),buf='';
+    for(;;){var res=await reader.read();if(res.done)break;buf+=dec.decode(res.value,{stream:true});var lines=buf.split('\n');buf=lines.pop()||'';
+      for(var i=0;i<lines.length;i++){var s=lines[i].trim();if(s.indexOf('data:')!==0)continue;var data=s.slice(5).trim();if(data==='[DONE]')continue;
+        try{var j=JSON.parse(data);var delta=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(delta){full+=delta;if(!botEl){typing.remove();botEl=addMsg('bot','');}botEl.innerHTML=linkify(full);body.scrollTop=body.scrollHeight;}}catch(e){}}}
+    clearTimeout(to);
+    if(!full)throw new Error('empty');
+    history.push({role:'assistant',content:full});
+  }catch(e){
+    typing.remove();
+    addMsg('bot','দুঃখিত, এই মুহূর্তে উত্তর দিতে পারছি না। সরাসরি আমাদের WhatsApp-এ মেসেজ করুন: https://wa.me/8801824569562 — আমরা সাহায্য করবো ইনশাআল্লাহ।');
+  }
+  busy=false;input.focus();
+}
+sendBtn.addEventListener('click',send);
+input.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false);});
+})();
+</script>
+<!-- /MOVA AI CHATBOT -->
+
 </body>
 </html>
