@@ -274,6 +274,27 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
 #menuBtn{color:#F8E9D4!important;width:42px;height:42px;align-items:center;justify-content:center;margin:-6px -8px -6px -4px}
 #menuBtn svg{width:27px;height:27px}
 .mmBot{align-items:center;font-weight:800}
+
+footer{background:linear-gradient(160deg,#5c150c,#4E0B04 55%,#380803)}
+footer li a{color:inherit;text-decoration:none}
+.df-in{max-width:1280px;margin:0 auto;padding:64px 22px 0;position:relative}
+.df-cta{text-align:center;max-width:840px;margin:0 auto;padding-bottom:52px;border-bottom:1px solid rgba(250,245,236,.22)}
+.df-h{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(38px,6.4vw,72px);line-height:1.08;color:#FBF5EA}
+.df-grad{background:linear-gradient(92deg,#F6D9AE,#E8B48C 45%,#DA8F5C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.df-cta p{margin:18px auto 0;max-width:520px;opacity:.88;line-height:1.7}
+.df-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.df-b1{background:#FBF5EA;color:#4E0B04;font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:15px}
+.df-b2{background:rgba(255,255,255,.14);color:#FBF5EA;border:1px solid rgba(255,255,255,.35);font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:15px}
+.df-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding:52px 0;border-bottom:1px solid rgba(250,245,236,.22)}
+@media(max-width:860px){.df-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.df-grid{grid-template-columns:1fr}}
+.df-legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 4px;font-size:12.5px;opacity:.85}
+.df-tag{letter-spacing:.25em;text-transform:uppercase;font-size:11px}
+.df-word{font-size:clamp(120px,26.5vw,380px)!important;line-height:.8!important;color:rgba(251,245,234,.97)!important;opacity:1!important;margin:4px 0 -.14em!important;padding:0!important;text-shadow:0 18px 35px rgba(255,255,255,.16)}
+.df-news{display:flex;margin-top:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:12px;overflow:hidden;max-width:320px}
+.df-news input{flex:1;background:none;border:none;padding:11px 13px;color:#fff;font-size:13px;min-width:0;outline:none}
+.df-news input::placeholder{color:rgba(255,255,255,.55)}
+.df-news button{background:#FBF5EA;color:#4E0B04;border:none;width:42px;font-size:19px;cursor:pointer;flex:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style id="wc-css">
@@ -1087,27 +1108,57 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 </div>
 
 <footer>
-  <div class="fwrap">
-    <div>
-      <a href="#"><img class="flogo" src="images/mova-logo.png" alt="MOVA — Move With Style"></a>
-      <p style="margin-top:14px">পুরুষ, নারী ও বাচ্চাদের প্রিমিয়াম ফ্যাশন — সারাদেশে হোম ডেলিভারি।</p>
+  <div class="df-in">
+    <div class="df-cta">
+      <h2 class="df-h">Move With<br><span class="df-grad">Style.</span></h2>
+      <p>পুরুষ, নারী ও বাচ্চাদের প্রিমিয়াম ফ্যাশন — সারাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি সুবিধা।</p>
+      <div class="df-btns">
+        <a class="df-b1" href="jacket/">Kids Jacket অর্ডার করুন &#8594;</a>
+        <a class="df-b2" href="https://wa.me/8801824569562" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
     </div>
-    <div>
-      <h4>কালেকশন</h4>
-      <li><a href="#men">পুরুষ কালেকশন</a></li>
-      <li><a href="#women">নারী কালেকশন</a></li>
-      <li><a href="#kids">বাচ্চা কালেকশন</a></li>
-      <li><a href="#special">স্পেশাল কালেকশন</a></li>
+    <div class="df-grid">
+      <div>
+        <h4>Navigation</h4>
+        <li><a href="#men">Shop</a></li>
+        <li><a href="#special">Collections</a></li>
+        <li><a href="#" id="dfChat">Chat</a></li>
+        <li><a href="#story">About</a></li>
+      </div>
+      <div>
+        <h4>কালেকশন</h4>
+        <li><a href="#men">পুরুষ কালেকশন</a></li>
+        <li><a href="#women">নারী কালেকশন</a></li>
+        <li><a href="#kids">বাচ্চা কালেকশন</a></li>
+        <li><a href="#special">স্পেশাল কালেকশন</a></li>
+      </div>
+      <div>
+        <h4>Direct Contact</h4>
+        <li><a href="mailto:movafashion@gmail.com">movafashion@gmail.com</a></li>
+        <li><a href="https://wa.me/8801824569562" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+        <li>Showroom: Ashraf Setu Shopping Complex, Gazipur</li>
+        <li>সারাদেশে হোম ডেলিভারি</li>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p style="font-size:13.5px">নতুন কালেকশন আর অফারের খবর সবার আগে পেতে email দিন। No spam.</p>
+        <form class="df-news" id="dfNews"><input type="email" required placeholder="your@email.com" aria-label="Email for MOVA updates"><button type="submit" aria-label="Subscribe">&#8250;</button></form>
+        <p id="dfNewsOk" style="display:none;font-size:12.5px;margin-top:8px">Thank you for subscribing!</p>
+      </div>
     </div>
-    <div>
-      <h4>যোগাযোগ</h4>
-      <li>WhatsApp: <a href="https://wa.me/8801824569562" target="_blank" rel="noopener">01824-569562</a></li>
-      <li>Email: movafashion@gmail.com</li>
-      <li>Facebook: MOVA</li>
-      <li>সারাদেশে হোম ডেলিভারি</li>
-    </div>
+    <div class="df-legal"><span>&copy; 2026 MOVA Fashion &bull; All rights reserved.</span><span class="df-tag">Clothing for a More Meaningful Tomorrow</span></div>
+    <div class="wc-giant df-word" aria-hidden="true">MOVA</div>
   </div>
-  <div class="fbot">© 2026 MOVA · EST 2024 · Clothing for a More Meaningful Tomorrow</div>
+  <script>
+  (function(){
+    var c=document.getElementById('dfChat');
+    if(c) c.addEventListener('click', function(e){ e.preventDefault(); var n=document.getElementById('chatNavLink'); if(n) n.click(); window.scrollTo(0,0); });
+    var f=document.getElementById('dfNews');
+    if(f) f.addEventListener('submit', function(e){ e.preventDefault(); var em=f.querySelector('input').value;
+      fetch('https://formsubmit.co/ajax/digitalwithhabib@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em,_subject:'MOVA newsletter signup',type:'newsletter'})}).catch(function(){});
+      f.style.display='none'; document.getElementById('dfNewsOk').style.display='block'; });
+  })();
+  </script>
 </footer>
 
 <div class="pmodal" id="pmodal">
