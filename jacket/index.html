@@ -243,7 +243,7 @@ document.getElementById('oconfirm').addEventListener('click', () => {
   if (!name || !phone || !addr){ alert('অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।'); return; }
   const order = {product:'বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)', price:'৳৬৫০', name:name, phone:phone, address:addr, size:size, color:color, time:new Date().toISOString(), page:'jacket'};
   try{const L=JSON.parse(localStorage.getItem('movaOrders')||'[]');L.push(order);localStorage.setItem('movaOrders',JSON.stringify(L));}catch(e){}
-  try{fetch('https://formsubmit.co/ajax/movafashion@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New MOVA Order — Kids Jacket',Product:order.product,Price:order.price,Name:name,Phone:phone,Address:addr,Size:size||'-',Color:color||'-',Page:'jacket',Time:new Date(order.time).toLocaleString()})}).catch(()=>{});}catch(e){}
+  try{fetch('https://formsubmit.co/ajax/digitalwithhabib@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New MOVA Order — Kids Jacket',Product:order.product,Price:order.price,Name:name,Phone:phone,Address:addr,Size:size||'-',Color:color||'-',Page:'jacket',Time:new Date(order.time).toLocaleString()})}).catch(()=>{});}catch(e){}
   const obox=document.querySelector('.obox');
   obox.classList.add('done');
   let sv=document.getElementById('jSuccess');

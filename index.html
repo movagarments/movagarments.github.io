@@ -1630,7 +1630,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   /* ---- Notify Habib by email (FormSubmit -> movafashion@gmail.com) ---- */
   window.movaNotifyOrder=function(o){
     try{
-      fetch('https://formsubmit.co/ajax/movafashion@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      fetch('https://formsubmit.co/ajax/digitalwithhabib@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({_subject:'New MOVA Order — '+o.product,Product:o.product,Price:o.price||'',Name:o.name,Phone:o.phone,Address:o.address,Size:o.size||'-',Color:o.color||'-',Page:o.page||'',Time:new Date(o.time).toLocaleString()})
       }).catch(function(){});
     }catch(e){}
