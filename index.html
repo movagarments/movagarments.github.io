@@ -1294,5 +1294,20 @@ window.addEventListener('scroll',maybeInvite,{passive:true});
   render();
 })();
 </script>
+<script>
+/* Anchor links jump instantly (the 1000vh reviews runway made smooth-scroll ride through every testimonial) */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href'); if(!id||id.length<2)return;
+    var t=document.querySelector(id); if(!t)return;
+    e.preventDefault();
+    var de=document.documentElement,prev=de.style.scrollBehavior;
+    de.style.scrollBehavior='auto';
+    t.scrollIntoView({block:'start'});
+    de.style.scrollBehavior=prev;
+    try{history.pushState(null,'',id);}catch(err){}
+  });
+});
+</script>
 </body>
 </html>
