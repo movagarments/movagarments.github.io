@@ -418,6 +418,18 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 .flink:hover{background:#A34E24}
 @media(max-width:640px){.founder .fmain{width:84px;height:84px}}
 </style>
+<style>
+@media(min-width:641px){
+.cf-card{height:min(580px,94%)}
+.cf-in{padding:46px 48px}
+.cf-in blockquote{font-size:clamp(21px,2vw,27px);line-height:1.45;margin-top:26px}
+.cf-stars{font-size:20px}
+.cf-name{font-size:19px}
+.cf-city{font-size:15px}
+.cf-head h2{font-size:clamp(38px,5.2vw,64px)}
+.cf-seg{width:46px;height:6px}
+}
+</style>
 </head>
 <body>
 
@@ -1332,8 +1344,8 @@ window.addEventListener('scroll',maybeInvite,{passive:true});
   function render(){
     ticking=false;
     var vw=window.innerWidth;
-    var wide=Math.min(660,vw-32), narrow=vw<640?64:112, GAP=18;
-    var portraitBase=vw<640?Math.round(wide*0.34):252;
+    var wide=Math.min(940,vw-32), narrow=vw<640?64:112, GAP=18;
+    var portraitBase=vw<640?Math.round(wide*0.34):350;
     var mixPitch=(wide+narrow)/2+GAP, narrowPitch=narrow+GAP;
     var top=runway.getBoundingClientRect().top+window.scrollY;
     var travel=runway.offsetHeight-window.innerHeight;
