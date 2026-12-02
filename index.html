@@ -261,6 +261,15 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
 .zoomview img{transition:transform .3s ease}
 .zoomview.zon{cursor:zoom-out}
 .zoomview.zon img{transform:scale(2.1)}
+
+#menuBtn{display:none}
+@media(max-width:760px){#menuBtn{display:flex}}
+#mobileMenu{position:fixed;top:74px;left:12px;right:12px;background:#FFFDF8;border:1px solid #eadfce;border-radius:16px;box-shadow:0 24px 50px rgba(43,16,4,.30);padding:8px;z-index:95;display:none}
+#mobileMenu.open{display:block}
+.mmItem{display:flex;width:100%;padding:13px 14px;font:600 15.5px Manrope,system-ui,sans-serif;color:var(--ink);background:none;border:none;text-align:left;cursor:pointer;border-radius:10px;text-decoration:none;box-sizing:border-box}
+.mmItem:active{background:var(--cream2)}
+.mmDiv{height:1px;background:#eadfce;margin:6px 8px}
+@media(min-width:761px){#mobileMenu{display:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style id="wc-css">
@@ -496,9 +505,36 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
       <span class="hicon" id="searchBtn" role="button" aria-label="Search products"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span>
       <button class="hicon" id="accountBtn" aria-label="My account"><span id="accFace"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span></button>
       <span class="hicon" id="bagBtn" role="button" aria-label="My orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="hbadge" id="hBadge" style="display:none">0</span></span>
+      <button class="hicon" id="menuBtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
+
+<div id="mobileMenu" aria-hidden="true">
+  <a href="#men" class="mmItem">Shop · শপ</a>
+  <a href="#special" class="mmItem">Collections · কালেকশন</a>
+  <a href="#" class="mmItem" id="mmChat">Chat · চ্যাট করুন</a>
+  <a href="#story" class="mmItem">About · আমাদের সম্পর্কে</a>
+  <div class="mmDiv"></div>
+  <button type="button" class="mmItem" id="mmSearch">Search · সার্চ করুন</button>
+  <button type="button" class="mmItem" id="mmLogin">Login · লগইন / অ্যাকাউন্ট</button>
+  <button type="button" class="mmItem" id="mmOrders">My Orders · আমার অর্ডার</button>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'), menu=document.getElementById('mobileMenu');
+  if(!btn||!menu) return;
+  function close(){ menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('open'); });
+  document.addEventListener('click', function(e){ if(menu.classList.contains('open') && !menu.contains(e.target)) close(); });
+  menu.querySelectorAll('a.mmItem').forEach(function(a){ a.addEventListener('click', close); });
+  function trig(id){ var el=document.getElementById(id); close(); if(el) el.click(); }
+  document.getElementById('mmChat').addEventListener('click', function(e){ e.preventDefault(); trig('chatNavLink'); });
+  document.getElementById('mmSearch').addEventListener('click', function(){ trig('searchBtn'); });
+  document.getElementById('mmLogin').addEventListener('click', function(){ trig('accountBtn'); });
+  document.getElementById('mmOrders').addEventListener('click', function(){ trig('bagBtn'); });
+})();
+</script>
 
 <div class="hero" id="hero">
   <div class="slide on"><img src="images/hero/hero-main.jpg" alt="MOVA New Collection"></div>
