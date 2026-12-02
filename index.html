@@ -1372,7 +1372,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   document.querySelectorAll('.card').forEach(function(card){
     var h=card.querySelector('h3'),en=card.querySelector('.en'),pr=card.querySelector('.price'),im=card.querySelector('img');
     if(!h||!im)return;
-    items.push({bn:h.textContent.trim(),en:en?en.textContent.trim():'',price:pr?pr.textContent.trim():'',img:im.src,card:card,jacket:!!card.querySelector('a[href="jacket/"]')});
+    var jk=!!card.querySelector('a[href="jacket/"]');items.push({bn:h.textContent.trim(),en:en?en.textContent.trim():'',price:pr?pr.textContent.trim():(jk?'\u09F3\u09EC\u09EB\u09E6':''),img:im.src,card:card,jacket:jk});
   });
   function render(q){
     q=(q||'').toLowerCase().trim();
