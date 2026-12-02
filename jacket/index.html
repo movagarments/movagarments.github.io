@@ -354,13 +354,18 @@ document.querySelectorAll(".sw").forEach(function(b){ b.addEventListener("click"
 .mcS-mob{display:none}
 @media(max-width:640px){.mcS-full{display:none}.mcS-mob{display:inline}}
 
-#movaChatFab .mcFace{animation:mcPop 3s ease-in-out infinite;will-change:transform}
+#movaChatFab .mcFace{animation:mcPop 7s ease-in-out infinite;will-change:transform}
 @keyframes mcPop{
-  0%,18%{transform:translateY(0) scale(1) rotate(0deg);filter:drop-shadow(0 0 0 rgba(60,40,160,0))}
-  28%{transform:translateY(2px) scale(.93) rotate(0deg)}
-  45%{transform:translateY(-14px) scale(1.62) rotate(-5deg);filter:drop-shadow(0 16px 12px rgba(60,40,160,.38))}
-  58%{transform:translateY(-10px) scale(1.44) rotate(2.5deg);filter:drop-shadow(0 12px 9px rgba(60,40,160,.30))}
-  72%,100%{transform:translateY(0) scale(1) rotate(0deg);filter:drop-shadow(0 0 0 rgba(60,40,160,0))}
+  0%,100%{transform:translateY(0) scale(1) rotate(0deg);filter:drop-shadow(0 0 0 rgba(60,40,160,0))}
+  22%{transform:translateY(-2.5px) scale(1.03)}
+  45%{transform:translateY(0) scale(1)}
+  62%{transform:translateY(-2.5px) scale(1.03)}
+  72%{transform:translateY(0) scale(1) rotate(0deg)}
+  77%{transform:translateY(2px) scale(.93)}
+  84%{transform:translateY(-14px) scale(1.62) rotate(-5deg);filter:drop-shadow(0 16px 12px rgba(60,40,160,.38))}
+  89%{transform:translateY(-10px) scale(1.44) rotate(2.5deg);filter:drop-shadow(0 12px 9px rgba(60,40,160,.30))}
+  95%{transform:translateY(0) scale(1) rotate(0deg);filter:drop-shadow(0 0 0 rgba(60,40,160,0))}
+}
 }
 }
 </style>
