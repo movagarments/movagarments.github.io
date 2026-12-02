@@ -317,6 +317,33 @@ footer{overflow:hidden}
 @media(max-width:640px){.hero::after{font-size:36vw;bottom:1vw}.sec-head .kick::before{width:30px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.wc-rv{opacity:1;transform:none}}
 </style>
+<style>
+.cf-runway{position:relative;height:1000vh}
+.cf-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#F7EDDA,#FAF5EC 55%,#fff);border-top:1px solid var(--line)}
+.cf-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(48px);transform:scale(1.25);opacity:.16;pointer-events:none}
+.cf-bgshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,237,218,.7),transparent 45%,rgba(255,255,255,.85));pointer-events:none}
+.cf-head{position:relative;max-width:1280px;margin:0 auto;width:100%;padding:64px 22px 0;text-align:center}
+.cf-head .kick{letter-spacing:.4em;font-size:12px;font-weight:700;color:var(--terra);text-transform:uppercase}
+.cf-head h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(30px,4.6vw,52px);margin-top:10px}
+.cf-head h2 span{color:var(--terra2)}
+.cf-head p{margin-top:8px;font-size:16px;opacity:.8}
+.cf-stage{position:relative;flex:1;min-height:0}
+.cf-card{position:absolute;left:50%;top:50%;transform:translateY(-50%);height:min(440px,92%);background:#fff;border-radius:2rem;box-shadow:0 30px 80px rgba(78,11,4,.16);overflow:hidden;cursor:pointer;will-change:transform,width,opacity}
+.cf-portrait{position:absolute;right:0;top:0;bottom:0;overflow:hidden}
+.cf-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.cf-text{position:absolute;inset:0}
+.cf-in{height:100%;padding:34px 36px;display:flex;flex-direction:column;overflow:hidden}
+.cf-stars{color:#D9932C;letter-spacing:.18em;font-size:16px}
+.cf-in blockquote{margin-top:20px;font-size:clamp(16px,1.6vw,21px);font-weight:600;line-height:1.5;color:var(--ink)}
+.cf-who{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:13px}
+.cf-bar{width:3px;align-self:stretch;border-radius:3px;background:var(--terra2)}
+.cf-name{font-size:16.5px;font-weight:700}
+.cf-city{font-size:13.5px;color:var(--terra);font-weight:600}
+.cf-segs{position:relative;padding:0 0 34px;display:flex;justify-content:center;gap:8px}
+.cf-seg{position:relative;height:5px;width:36px;border:0;border-radius:99px;background:rgba(78,11,4,.22);overflow:hidden;cursor:pointer;padding:0}
+.cf-seg span{position:absolute;inset:0;border-radius:99px;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+@media(max-width:640px){.cf-in{padding:24px 20px}.cf-head{padding-top:44px}}
+</style>
 </head>
 <body>
 
@@ -756,6 +783,111 @@ footer{overflow:hidden}
     </article>
   </div>
 </section>
+<div class="cf-runway" id="reviews">
+  <div class="cf-sticky">
+    <img class="cf-bg" id="cfBg" src="images/reviews/m1.jpg" alt="">
+    <div class="cf-bgshade"></div>
+    <div class="cf-head">
+      <div class="kick">Customer Reviews · কাস্টমার রিভিউ</div>
+      <h2>আমাদের কাস্টমাররা <span>যা বলছেন</span></h2>
+      <p>সারা বাংলাদেশ থেকে MOVA পরিবারের ভালোবাসা — scroll করুন, একে একে সব রিভিউ দেখুন</p>
+    </div>
+    <div class="cf-stage">
+<div class="cf-card" data-i="0">
+      <div class="cf-portrait"><img src="images/reviews/m1.jpg" alt="আরিফুল ইসলাম"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“বাচ্চার জন্য জ্যাকেটটা নিয়েছি — ভেতরের শেরপাটা সত্যিই মোটা, তবু জ্যাকেটটা অনেক হালকা। এই শীতে একদম পারফেক্ট।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">আরিফুল ইসলাম</div><div class="cf-city">ঢাকা · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="1">
+      <div class="cf-portrait"><img src="images/reviews/w2.jpg" alt="নুসরাত জাহান"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“মেয়ের জন্য গোলাপি রঙেরটা কিনলাম। রঙটা ছবিতে যেমন দেখেছি হুবহু তেমনই এসেছে। কোয়ালিটি দেখে খুব খুশি।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">নুসরাত জাহান</div><div class="cf-city">ঢাকা · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="2">
+      <div class="cf-portrait"><img src="images/reviews/m2.jpg" alt="তানভীর হাসান"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“অর্ডারের পরদিনই ডেলিভারি পেয়ে গেছি। জিপারটা হুড পর্যন্ত যায়, ডিজাইনটা আমার ছেলের খুব পছন্দ হয়েছে।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">তানভীর হাসান</div><div class="cf-city">চট্টগ্রাম · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="3">
+      <div class="cf-portrait"><img src="images/reviews/w1.jpg" alt="ফারহানা আক্তার"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“শীতের সকালে স্কুলে যাওয়ার জন্য একদম উপযুক্ত। ভেতরটা গরম, বাচ্চা ঘামে না। MOVA-কে ধন্যবাদ।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">ফারহানা আক্তার</div><div class="cf-city">ময়মনসিংহ · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="4">
+      <div class="cf-portrait"><img src="images/reviews/m3.jpg" alt="রাকিবুল ইসলাম"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“দুইটা কিনেছি দুই বাচ্চার জন্য। সাইজ চার্ট দেখে নিয়েছিলাম, দুটোই ঠিকঠাক ফিট হয়েছে।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">রাকিবুল ইসলাম</div><div class="cf-city">খুলনা · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="5">
+      <div class="cf-portrait"><img src="images/reviews/w4.jpg" alt="শারমিন সুলতানা"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“কাপড়ের মান এই দামে আশা করিনি। ধোয়ার পরও রঙ একদম ঠিক আছে। আবার অর্ডার করব ইনশাআল্লাহ।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">শারমিন সুলতানা</div><div class="cf-city">বরিশাল · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="6">
+      <div class="cf-portrait"><img src="images/reviews/m4.jpg" alt="শাকিল আহমেদ"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“রাজশাহীর শীতে ছেলেকে নিয়ে বাইক চালাই — জ্যাকেটটা পরে বাতাস একদম লাগে না। খুবই ভালো প্রোডাক্ট।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">শাকিল আহমেদ</div><div class="cf-city">রাজশাহী · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="7">
+      <div class="cf-portrait"><img src="images/reviews/w5.jpg" alt="তাসনিম রহমান"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“হুডটা সরাসরি গায়ের সাথে লাগানো, কলার নেই — দেখতে অন্যরকম সুন্দর। সবাই জিজ্ঞেস করে কোথা থেকে কিনলাম!”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">তাসনিম রহমান</div><div class="cf-city">কুমিল্লা · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="8">
+      <div class="cf-portrait"><img src="images/reviews/m5.jpg" alt="ইমরান হোসেন"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“Customer service খুব ভালো — সাইজ নিয়ে জিজ্ঞেস করায় সুন্দর করে বুঝিয়ে দিয়েছে। প্রোডাক্টও সময়মতো পেয়েছি।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">ইমরান হোসেন</div><div class="cf-city">সিলেট · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+<div class="cf-card" data-i="9">
+      <div class="cf-portrait"><img src="images/reviews/w3.jpg" alt="আয়েশা সিদ্দিকা"></div>
+      <div class="cf-text"><div class="cf-in">
+        <div class="cf-stars">★★★★★</div>
+        <blockquote>“রংপুরের কনকনে শীতে মেয়ের জন্য নিয়েছি। যতটা গরম বলেছিল, সত্যিই ততটাই গরম। আলহামদুলিল্লাহ।”</blockquote>
+        <div class="cf-who"><span class="cf-bar"></span><div><div class="cf-name">আয়েশা সিদ্দিকা</div><div class="cf-city">রংপুর · Verified Buyer</div></div></div>
+      </div></div>
+    </div>
+    </div>
+    <div class="cf-segs">
+<button class="cf-seg" data-jump="0" aria-label="Review 1"><span></span></button>
+<button class="cf-seg" data-jump="1" aria-label="Review 2"><span></span></button>
+<button class="cf-seg" data-jump="2" aria-label="Review 3"><span></span></button>
+<button class="cf-seg" data-jump="3" aria-label="Review 4"><span></span></button>
+<button class="cf-seg" data-jump="4" aria-label="Review 5"><span></span></button>
+<button class="cf-seg" data-jump="5" aria-label="Review 6"><span></span></button>
+<button class="cf-seg" data-jump="6" aria-label="Review 7"><span></span></button>
+<button class="cf-seg" data-jump="7" aria-label="Review 8"><span></span></button>
+<button class="cf-seg" data-jump="8" aria-label="Review 9"><span></span></button>
+<button class="cf-seg" data-jump="9" aria-label="Review 10"><span></span></button>
+    </div>
+  </div>
+</div>
 <div class="story" id="story">
   <div class="kick">Our Story · আমাদের কথা</div>
   <h2>CLOTHING FOR A MORE<br>MEANINGFUL TOMORROW</h2>
@@ -1035,5 +1167,59 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false
 </script>
 <!-- /MOVA AI CHATBOT -->
 
+<script>
+(function(){
+  var runway=document.getElementById('reviews'); if(!runway) return;
+  var cards=[].slice.call(runway.querySelectorAll('.cf-card'));
+  var segs=[].slice.call(runway.querySelectorAll('.cf-seg'));
+  var fills=segs.map(function(s){return s.querySelector('span')});
+  var bg=document.getElementById('cfBg');
+  var portraits=cards.map(function(c){return c.querySelector('.cf-portrait')});
+  var texts=cards.map(function(c){return c.querySelector('.cf-text')});
+  var imgs=cards.map(function(c){return c.querySelector('.cf-portrait img').getAttribute('src')});
+  var n=cards.length, active=-1, ticking=false;
+  function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function render(){
+    ticking=false;
+    var vw=window.innerWidth;
+    var wide=Math.min(660,vw-32), narrow=vw<640?64:112, GAP=18;
+    var portraitBase=vw<640?Math.round(wide*0.34):252;
+    var mixPitch=(wide+narrow)/2+GAP, narrowPitch=narrow+GAP;
+    var top=runway.getBoundingClientRect().top+window.scrollY;
+    var travel=runway.offsetHeight-window.innerHeight;
+    var p=clamp((window.scrollY-top)/Math.max(1,travel),0,1);
+    var f=p*(n-1);
+    for(var i=0;i<n;i++){
+      var d=f-i, a=Math.abs(d), dist=Math.min(1,a);
+      var w=lerp(wide,narrow,dist);
+      var pw=dist>=0.97?w:lerp(portraitBase,narrow,Math.max(0,dist-0.03)/0.97);
+      var cx=-Math.sign(d)*(Math.min(a,1)*mixPitch+Math.max(0,a-1)*narrowPitch);
+      var card=cards[i];
+      card.style.width=w+'px';
+      card.style.transform='translateY(-50%) translateX('+(cx-w/2)+'px)';
+      card.style.opacity=lerp(1,0.55,dist);
+      card.style.zIndex=20-Math.round(a);
+      portraits[i].style.width=pw+'px';
+      texts[i].style.opacity=clamp(1.35-dist*2.4,0,1);
+      texts[i].style.paddingRight=pw+'px';
+      fills[i].style.transform='scaleX('+clamp(f-i+1,0,1)+')';
+    }
+    var idx=clamp(Math.round(f),0,n-1);
+    if(idx!==active){active=idx; bg.src=imgs[idx];}
+  }
+  function onScroll(){ if(!ticking){ticking=true; requestAnimationFrame(render);} }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  function jump(i){
+    var top=runway.getBoundingClientRect().top+window.scrollY;
+    var travel=runway.offsetHeight-window.innerHeight;
+    window.scrollTo({top:top+travel*(i+0.5)/n,behavior:'smooth'});
+  }
+  cards.forEach(function(c,i){c.addEventListener('click',function(){jump(i)})});
+  segs.forEach(function(s,i){s.addEventListener('click',function(){jump(i)})});
+  render();
+})();
+</script>
 </body>
 </html>
