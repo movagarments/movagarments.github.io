@@ -410,6 +410,14 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 #osOk{background:#A34E24;color:#F8E9D4;border:none}
 #osOrders{background:#fff;border:1px solid #d9c6a5;color:#4E0B04}
 </style>
+<style>
+.fph{position:relative;flex:none}
+.founder .fmain{width:94px;height:94px;border-radius:50%;object-fit:cover;border:3px solid var(--cream2);display:block}
+.founder .forig{position:absolute;right:-5px;bottom:-5px;width:37px;height:37px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(43,16,4,.3)}
+.flink{display:inline-block;margin-top:11px;background:#4E0B04;color:#F8E9D4;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.flink:hover{background:#A34E24}
+@media(max-width:640px){.founder .fmain{width:84px;height:84px}}
+</style>
 </head>
 <body>
 
@@ -961,11 +969,12 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
   <h2>CLOTHING FOR A MORE<br>MEANINGFUL TOMORROW</h2>
   <p>MOVA — Move With Style। আমরা বিশ্বাস করি, পোশাক শুধু পরার জিনিস না — এটা আপনার নিজের গল্প। তাই প্রতিটি পিস আমরা বানাই যত্নে, মানসম্মত কাপড়ে, সবার নাগালের দামে। বাংলাদেশের ঘরে ঘরে পৌঁছে যাক আসল স্টাইল।</p>
   <div class="founder">
-    <img src="images/founder.jpg" alt="Habib Ahmed — Founder, MOVA">
+    <div class="fph"><img class="fmain" src="images/founder.jpg" alt="Habib Ahmed — Founder, MOVA"><img class="forig" src="images/founder-original.jpg" alt="Habib Ahmed"></div>
     <div>
       <div class="fname">Habib Ahmed</div>
       <div class="frole">Founder, MOVA · Founder &amp; Creative Director, Digital With Habib</div>
       <p>আমি হাবিব আহমেদ — Digital With Habib-এর Founder &amp; Creative Director হিসেবে বহু brand গড়ার অভিজ্ঞতা নিয়েই MOVA শুরু করেছি। আমার লক্ষ্য একটাই: সেরা ডিজাইন আর মানসম্মত কাপড়, কিন্তু দামটা থাকবে বাংলাদেশের প্রতিটি পরিবারের নাগালে।</p>
+      <a class="flink" href="https://digitalwithhabib.github.io/" target="_blank" rel="noopener">আমার Digital With Habib ওয়েবসাইটটি দেখুন →</a>
     </div>
   </div>
 </div>
