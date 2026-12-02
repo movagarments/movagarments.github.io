@@ -430,6 +430,12 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 .cf-seg{width:46px;height:6px}
 }
 </style>
+<style>
+#accountBtn{background:#F8E9D4!important;color:#4E0B04!important;border-radius:50%;width:35px;height:35px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(43,16,4,.25)}
+#accountBtn #accFace{display:flex;align-items:center;justify-content:center}
+#accountBtn #accFace img{width:31px;height:31px}
+#bagToProfile,#bagToLogin{flex:1;padding:10px;border-radius:999px;border:1px solid #d9c6a5;background:#fff;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
+</style>
 </head>
 <body>
 
@@ -1485,6 +1491,11 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
       <h4>আমার অর্ডারসমূহ (<span id="apCount">0</span>)</h4>
       <div id="apOrders"></div>
     </div>
+    <div id="accOrdersView" style="display:none">
+      <h3>আমার অর্ডারসমূহ (<span id="bagCount">0</span>)</h3>
+      <div id="bagOrders"></div>
+      <div class="apbtns"><button id="bagToProfile" type="button" style="display:none">আমার প্রোফাইল</button><button id="bagToLogin" type="button" style="display:none">Login / প্রোফাইল তৈরি করুন</button></div>
+    </div>
   </div>
 </div>
 
@@ -1536,18 +1547,29 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     if(u.photo)face.innerHTML='<img src="'+u.photo+'" alt="">';
     else if(u&&u.name)face.innerHTML='<span style="display:flex;width:22px;height:22px;border-radius:50%;background:#F8E9D4;color:#8A3E1B;font-size:12px;font-weight:800;align-items:center;justify-content:center">'+esc(u.name.trim().charAt(0))+'</span>';
   }
-  function renderOrders(){
+  function ordersHTML(){
     var list=getOrders().slice().reverse();
-    document.getElementById('apCount').textContent=list.length;
-    var box=document.getElementById('apOrders');
-    if(!list.length){box.innerHTML='<div class="oempty">এখনো কোনো অর্ডার করা হয়নি (0 orders)।</div>';return;}
-    box.innerHTML=list.map(function(o){
+    if(!list.length)return '<div class="oempty">এখনো কোনো অর্ডার করা হয়নি (0 orders)।</div>';
+    return list.map(function(o){
       return '<div class="ordrow"><div class="op1">'+esc(o.product)+(o.price?' — '+esc(o.price):'')+'</div><div class="op2">'+esc(o.name)+' · '+esc(o.phone)+'<br>'+esc(o.address)+(o.size?'<br>সাইজ/বয়স: '+esc(o.size):'')+(o.color?'<br>রঙ: '+esc(o.color):'')+'</div><div class="op3"><span>'+fmtTime(o.time)+'</span><span class="ostatus">অর্ডার গৃহীত হয়েছে</span></div></div>';
     }).join('');
   }
+  function renderOrders(){
+    document.getElementById('apCount').textContent=getOrders().length;
+    document.getElementById('apOrders').innerHTML=ordersHTML();
+  }
+  var ordersV=document.getElementById('accOrdersView');
+  function showOrders(){
+    loginV.style.display='none';profV.style.display='none';ordersV.style.display='block';
+    document.getElementById('bagCount').textContent=getOrders().length;
+    document.getElementById('bagOrders').innerHTML=ordersHTML();
+    var u=getUser();
+    document.getElementById('bagToProfile').style.display=u?'block':'none';
+    document.getElementById('bagToLogin').style.display=u?'none':'block';
+  }
   function showProfile(){
     var u=getUser();if(!u){showLogin();return;}
-    loginV.style.display='none';profV.style.display='block';
+    loginV.style.display='none';profV.style.display='block';ordersV.style.display='none';
     var apI=document.getElementById('apPhoto');apI.src=u.photo||'';apI.style.display=u.photo?'block':'none';
     document.getElementById('apName').textContent=u.name;
     document.getElementById('apPhone').textContent=u.phone;
@@ -1556,17 +1578,19 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   }
   function showLogin(){
     var u=getUser();
-    profV.style.display='none';loginV.style.display='block';
+    profV.style.display='none';loginV.style.display='block';ordersV.style.display='none';
     if(u){document.getElementById('accName').value=u.name||'';document.getElementById('accPhone').value=u.phone||'';document.getElementById('accAddr').value=u.address||'';photoData=u.photo||'';document.getElementById('accPhotoPrev').src=photoData;}
   }
   function openAcc(toOrders){
     modal.classList.add('open');
+    if(toOrders){showOrders();return;}
     if(getUser())showProfile();else showLogin();
-    if(toOrders&&getUser()){setTimeout(function(){document.getElementById('apOrders').scrollIntoView({block:'start'});},60);}
   }
   window.movaOpenAccount=openAcc;
   document.getElementById('osOrders').addEventListener('click',function(){suc.classList.remove('open');openAcc(true);});
   var ab=document.getElementById('accountBtn');if(ab)ab.addEventListener('click',function(){openAcc(false);});
+  document.getElementById('bagToProfile').addEventListener('click',function(){showProfile();});
+  document.getElementById('bagToLogin').addEventListener('click',function(){showLogin();});
   var bb=document.getElementById('bagBtn');if(bb)bb.addEventListener('click',function(){openAcc(true);});
   document.getElementById('accClose').addEventListener('click',function(){modal.classList.remove('open');});
   modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
