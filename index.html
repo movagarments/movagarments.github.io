@@ -109,7 +109,7 @@ footer h4{font-size:15px;letter-spacing:.24em;text-transform:uppercase;margin-bo
 footer li{list-style:none;margin:8px 0;opacity:.88;font-size:15px}
 footer p{opacity:.85;line-height:1.7;font-size:15.5px;max-width:420px}
 .fbot{border-top:1px solid rgba(250,245,236,.16);padding:18px 22px;text-align:center;font-size:13.5px;opacity:.75}
-.float-wa{position:fixed;right:18px;bottom:86px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28);font-size:26px}
+.float-wa{position:fixed;right:18px;bottom:150px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28);font-size:26px}
 .card .ph{position:relative}
 .card .ph::after{content:'⤢';position:absolute;right:10px;bottom:10px;background:rgba(250,245,236,.92);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--brown);box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
 .pmodal{position:fixed;inset:0;z-index:200;background:rgba(42,19,14,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -1112,12 +1112,12 @@ if (pz) makeZoom(pz, pz.querySelector("img"));
 .mcRow input{flex:1;border:1px solid #d9c6a5;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none;min-width:0}
 .mcRow button{background:#4E0B04;color:#fdf6ec;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
 .mcTyping{align-self:flex-start;background:#fff;border:1px solid #eadfce;border-radius:14px;padding:9px 14px;font-size:14px;color:#8a6f5c}
-@media (max-width:640px){#movaChatPanel{right:8px;bottom:84px}#movaChatPill{display:none!important}}
+@media (max-width:640px){#movaChatPanel{right:8px;bottom:84px}#movaChatPill{display:none!important}#movaChatInvite{bottom:158px}.float-wa{bottom:86px!important}}
 
 @keyframes mcFabIn{from{transform:translateY(24px) scale(.6);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes mcPulse{0%{box-shadow:0 10px 26px rgba(0,0,0,.30),0 0 0 0 rgba(164,74,42,.45)}100%{box-shadow:0 10px 26px rgba(0,0,0,.30),0 0 0 18px rgba(164,74,42,0)}}
 #movaChatFab.pulse{animation:mcPulse 1.6s ease-out 3}
-#movaChatInvite{position:fixed;right:18px;bottom:142px;z-index:66;width:min(322px,calc(100vw - 36px));background:#fffdf9;border:1px solid #eadfce;border-radius:18px;box-shadow:0 22px 50px rgba(43,16,4,.28);padding:15px 16px 13px;font-family:Manrope,system-ui,sans-serif;opacity:0;transform:translateY(18px) scale(.95);transform-origin:bottom right;pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.25,.35,1)}
+#movaChatInvite{position:fixed;right:18px;bottom:218px;z-index:66;width:min(322px,calc(100vw - 36px));background:#fffdf9;border:1px solid #eadfce;border-radius:18px;box-shadow:0 22px 50px rgba(43,16,4,.28);padding:15px 16px 13px;font-family:Manrope,system-ui,sans-serif;opacity:0;transform:translateY(18px) scale(.95);transform-origin:bottom right;pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.25,.35,1)}
 #movaChatInvite.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 #movaChatInvite:after{content:'';position:absolute;right:26px;bottom:-7px;width:14px;height:14px;background:#fffdf9;border-right:1px solid #eadfce;border-bottom:1px solid #eadfce;transform:rotate(45deg)}
 .mcInvHead{display:flex;align-items:center;gap:10px}
@@ -1250,7 +1250,7 @@ window.addEventListener('scroll',maybeInvite,{passive:true});
     var mixPitch=(wide+narrow)/2+GAP, narrowPitch=narrow+GAP;
     var top=runway.getBoundingClientRect().top+window.scrollY;
     var travel=runway.offsetHeight-window.innerHeight;
-    var p=clamp((window.scrollY-top)/Math.max(1,travel),0,1);
+    var p=clamp((window.scrollY-top)/(Math.max(1,travel)*0.97),0,1);
     var f=p*(n-1);
     for(var i=0;i<n;i++){
       var d=f-i, a=Math.abs(d), dist=Math.min(1,a);
@@ -1288,7 +1288,7 @@ window.addEventListener('scroll',maybeInvite,{passive:true});
   function jump(i){
     var top=runway.getBoundingClientRect().top+window.scrollY;
     var travel=runway.offsetHeight-window.innerHeight;
-    window.scrollTo({top:top+travel*(i/(n-1)),behavior:'smooth'});
+    window.scrollTo({top:top+travel*0.97*(i/(n-1)),behavior:'smooth'});
   }
   cards.forEach(function(c,i){c.addEventListener('click',function(){jump(i)})});
   segs.forEach(function(s,i){s.addEventListener('click',function(){jump(i)})});
