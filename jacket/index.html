@@ -327,16 +327,26 @@ document.querySelectorAll(".sw").forEach(function(b){ b.addEventListener("click"
 #movaChatPill .mcDot2{width:9px;height:9px;border-radius:50%;background:#25D366;flex:none}
 @keyframes mcPillFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .float-wa svg{width:30px;height:30px;fill:#fff}
+
+.mcFace{display:flex;animation:mcFaceFloat 3.4s ease-in-out infinite}
+.mcFace svg{width:31px;height:31px;fill:none}
+.mcEye{transform-box:fill-box;transform-origin:center;animation:mcBlink 4.4s infinite}
+@keyframes mcBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.1)}98%{transform:scaleY(1)}}
+@keyframes mcFaceFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2.5px) scale(1.05)}}
+.mcAv{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.mcAv img{width:84%;height:84%;object-fit:contain}
+.mcInvAv{background:#fff!important}
+.mcInvAv img{width:82%;height:82%;object-fit:contain}
 </style>
-<button id="movaChatFab" aria-label="Chat with MOVA assistant"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.8c0 2.8 1.5 5.3 3.9 6.9-.1 1.2-.6 2.7-1.4 3.8 2.3-.2 4.4-1.1 5.9-2.1.5.1 1 .1 1.6.1 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg><span class="mcDot"></span></button>
+<button id="movaChatFab" aria-label="Chat with MOVA assistant"><span class="mcFace"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4.5C13.4 4.5 4.8 12.3 4.8 22c0 5.6 2.9 10.6 7.4 13.8-.4 2.6-1.4 5.4-3 7.7 4.6-.4 8.9-2 12-4 .9.1 1.9.2 2.8.2 10.6 0 19.2-7.9 19.2-17.6S34.6 4.5 24 4.5z" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><circle class="mcEye" cx="17.6" cy="21.6" r="2.7" fill="#fff"/><circle class="mcEye" cx="30.4" cy="21.6" r="2.7" fill="#fff"/></svg></span><span class="mcDot"></span></button>
 
 <div id="movaChatInvite" role="dialog" aria-label="Chat invitation">
-  <div class="mcInvHead"><div class="mcInvAv">M<i></i></div><div><div class="mcInvT">MOVA Assistant</div><div class="mcInvS">● অনলাইনে আছে</div></div><button class="mcInvX" id="movaChatInviteX" aria-label="Close">✕</button></div>
+  <div class="mcInvHead"><div class="mcInvAv"><img src="/images/mova-logo.png" alt="MOVA"><i></i></div><div><div class="mcInvT">MOVA Assistant</div><div class="mcInvS">● Online</div></div><button class="mcInvX" id="movaChatInviteX" aria-label="Close">✕</button></div>
   <div class="mcInvTxt">আসসালামু আলাইকুম! 👋 কোনো সাহায্য লাগবে? আমাদের এজেন্টের সাথে <b>চ্যাট করুন</b> বা <b>কথা বলুন</b> — দাম, রঙ, সাইজ বা অর্ডার, যেকোনো প্রশ্ন করুন।</div>
   <div class="mcInvBtns"><button class="mcInvChat" id="movaChatInviteChat" type="button">💬 চ্যাট করুন</button><a class="mcInvWa" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp-এ কথা বলুন</a></div>
 </div>
 <div id="movaChatPanel" role="dialog" aria-label="MOVA assistant chat">
-  <div class="mcHead"><div><div class="mcT">MOVA Assistant</div><div class="mcS">সাধারণত সাথে সাথে উত্তর দেয়</div></div><button id="movaChatClose" aria-label="Close chat">✕</button></div>
+  <div class="mcHead"><div class="mcAv"><img src="/images/mova-logo.png" alt="MOVA"></div><div><div class="mcT">MOVA Assistant</div><div class="mcS">সাধারণত সাথে সাথে উত্তর দেয়</div></div><button id="movaChatClose" aria-label="Close chat">✕</button></div>
   <div class="mcBody" id="movaChatBody"></div>
   <div class="mcChips" id="movaChatChips">
     <button type="button">জ্যাকেটের দাম কত?</button>
