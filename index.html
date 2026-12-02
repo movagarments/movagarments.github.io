@@ -342,7 +342,7 @@ footer{overflow:hidden}
 .cf-segs{position:relative;padding:0 0 34px;display:flex;justify-content:center;gap:8px}
 .cf-seg{position:relative;height:5px;width:36px;border:0;border-radius:99px;background:rgba(78,11,4,.22);overflow:hidden;cursor:pointer;padding:0}
 .cf-seg span{position:absolute;inset:0;border-radius:99px;background:var(--ink);transform-origin:left;transform:scaleX(0)}
-@media(max-width:640px){.cf-in{padding:24px 20px}.cf-head{padding-top:44px}}
+@media(max-width:640px){.cf-in{padding:20px}.cf-head{padding-top:44px}.cf-card{height:min(500px,96%)}.cf-portrait{left:0}.cf-portrait img{object-position:center 15%}.cf-in blockquote{font-size:15.5px;line-height:1.55;margin-top:12px}.cf-stars{font-size:14px}.cf-who{padding-top:14px}}
 </style>
 </head>
 <body>
@@ -1112,7 +1112,7 @@ if (pz) makeZoom(pz, pz.querySelector("img"));
 .mcRow input{flex:1;border:1px solid #d9c6a5;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none;min-width:0}
 .mcRow button{background:#4E0B04;color:#fdf6ec;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
 .mcTyping{align-self:flex-start;background:#fff;border:1px solid #eadfce;border-radius:14px;padding:9px 14px;font-size:14px;color:#8a6f5c}
-@media (max-width:640px){#movaChatPanel{right:8px;bottom:84px}}
+@media (max-width:640px){#movaChatPanel{right:8px;bottom:84px}#movaChatPill{display:none!important}}
 
 @keyframes mcFabIn{from{transform:translateY(24px) scale(.6);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes mcPulse{0%{box-shadow:0 10px 26px rgba(0,0,0,.30),0 0 0 0 rgba(164,74,42,.45)}100%{box-shadow:0 10px 26px rgba(0,0,0,.30),0 0 0 18px rgba(164,74,42,0)}}
@@ -1262,9 +1262,21 @@ window.addEventListener('scroll',maybeInvite,{passive:true});
       card.style.transform='translateY(-50%) translateX('+(cx-w/2)+'px)';
       card.style.opacity=lerp(1,0.55,dist);
       card.style.zIndex=20-Math.round(a);
-      portraits[i].style.width=pw+'px';
       texts[i].style.opacity=clamp(1.35-dist*2.4,0,1);
-      texts[i].style.paddingRight=pw+'px';
+      if(vw<640){
+        var cardH=card.offsetHeight||440;
+        var banner=Math.round(cardH*0.36);
+        var ph=dist>=0.97?cardH:lerp(banner,cardH,Math.max(0,dist-0.03)/0.97);
+        portraits[i].style.width='100%';
+        portraits[i].style.height=ph+'px';
+        texts[i].style.paddingRight='0px';
+        texts[i].style.top=(dist>=0.97?0:ph)+'px';
+      }else{
+        portraits[i].style.width=pw+'px';
+        portraits[i].style.height='';
+        texts[i].style.paddingRight=pw+'px';
+        texts[i].style.top='0px';
+      }
       fills[i].style.transform='scaleX('+clamp(f-i+1,0,1)+')';
     }
     var idx=clamp(Math.round(f),0,n-1);
@@ -1276,7 +1288,7 @@ window.addEventListener('scroll',maybeInvite,{passive:true});
   function jump(i){
     var top=runway.getBoundingClientRect().top+window.scrollY;
     var travel=runway.offsetHeight-window.innerHeight;
-    window.scrollTo({top:top+travel*(i+0.5)/n,behavior:'smooth'});
+    window.scrollTo({top:top+travel*(i/(n-1)),behavior:'smooth'});
   }
   cards.forEach(function(c,i){c.addEventListener('click',function(){jump(i)})});
   segs.forEach(function(s,i){s.addEventListener('click',function(){jump(i)})});
