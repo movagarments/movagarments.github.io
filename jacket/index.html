@@ -350,6 +350,9 @@ document.querySelectorAll(".sw").forEach(function(b){ b.addEventListener("click"
 .mcInvAv .mcFace svg{width:26px;height:26px}
 
 .mcInvAv i{display:none!important}
+
+.mcS-mob{display:none}
+@media(max-width:640px){.mcS-full{display:none}.mcS-mob{display:inline}}
 </style>
 <button id="movaChatFab" aria-label="Chat with MOVA assistant"><span class="mcFace"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4.5C13.4 4.5 4.8 12.3 4.8 22c0 5.6 2.9 10.6 7.4 13.8-.4 2.6-1.4 5.4-3 7.7 4.6-.4 8.9-2 12-4 .9.1 1.9.2 2.8.2 10.6 0 19.2-7.9 19.2-17.6S34.6 4.5 24 4.5z" stroke="#6D5DF6" stroke-width="3.2" stroke-linejoin="round"/><circle class="mcEye" cx="17.6" cy="21.6" r="2.7" fill="#6D5DF6"/><circle class="mcEye" cx="30.4" cy="21.6" r="2.7" fill="#6D5DF6"/></svg></span></button>
 
@@ -359,7 +362,7 @@ document.querySelectorAll(".sw").forEach(function(b){ b.addEventListener("click"
   <div class="mcInvBtns"><button class="mcInvChat" id="movaChatInviteChat" type="button">💬 চ্যাট করুন</button><a class="mcInvWa" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp-এ কথা বলুন</a></div>
 </div>
 <div id="movaChatPanel" role="dialog" aria-label="MOVA assistant chat">
-  <div class="mcHead"><div class="mcAv"><span class="mcFace"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4.5C13.4 4.5 4.8 12.3 4.8 22c0 5.6 2.9 10.6 7.4 13.8-.4 2.6-1.4 5.4-3 7.7 4.6-.4 8.9-2 12-4 .9.1 1.9.2 2.8.2 10.6 0 19.2-7.9 19.2-17.6S34.6 4.5 24 4.5z" stroke="#6D5DF6" stroke-width="3.2" stroke-linejoin="round"/><circle class="mcEye" cx="17.6" cy="21.6" r="2.7" fill="#6D5DF6"/><circle class="mcEye" cx="30.4" cy="21.6" r="2.7" fill="#6D5DF6"/></svg></span></div><div><div class="mcT">MOVA Assistant</div><div class="mcS">সাধারণত সাথে সাথে উত্তর দেয়</div></div><button id="movaChatClose" aria-label="Close chat">✕</button></div>
+  <div class="mcHead"><div class="mcAv"><span class="mcFace"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4.5C13.4 4.5 4.8 12.3 4.8 22c0 5.6 2.9 10.6 7.4 13.8-.4 2.6-1.4 5.4-3 7.7 4.6-.4 8.9-2 12-4 .9.1 1.9.2 2.8.2 10.6 0 19.2-7.9 19.2-17.6S34.6 4.5 24 4.5z" stroke="#6D5DF6" stroke-width="3.2" stroke-linejoin="round"/><circle class="mcEye" cx="17.6" cy="21.6" r="2.7" fill="#6D5DF6"/><circle class="mcEye" cx="30.4" cy="21.6" r="2.7" fill="#6D5DF6"/></svg></span></div><div><div class="mcT">MOVA Assistant</div><div class="mcS"><span class="mcS-full">সাধারণত সাথে সাথে উত্তর দেয়</span><span class="mcS-mob">Online</span></div></div><button id="movaChatClose" aria-label="Close chat">✕</button></div>
   <div class="mcBody" id="movaChatBody"></div>
   <div class="mcChips" id="movaChatChips">
     <button type="button">জ্যাকেটের দাম কত?</button>
