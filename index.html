@@ -455,6 +455,27 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 .founder p{font-size:15.5px}
 }
 </style>
+<style>
+.fbig{display:flex;max-width:1150px;margin:46px auto 0;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(78,11,4,.10);text-align:left}
+.fbig-ph{flex:0 0 38%;display:flex;flex-direction:column;background:var(--cream)}
+.fbig-ph img{width:100%;flex:1;object-fit:cover;object-position:center 16%;min-height:360px;display:block}
+.fbig-cap{padding:17px 14px;text-align:center;font-weight:800;color:var(--terra);font-size:15px;letter-spacing:.07em;line-height:1.55}
+.fbig-tx{flex:1;padding:54px 56px;display:flex;flex-direction:column;justify-content:center}
+.fbig-name{font-family:'Manrope',sans-serif;font-size:47px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.1}
+.fbig-role{color:var(--terra);font-weight:700;font-size:16.5px;margin-top:9px}
+.fbig-tx p{font-size:17.5px;line-height:1.75;margin-top:18px;color:#3d2c20}
+.fbig-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.fbig-pill{background:#F3EAD9;color:#8A3E1B;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.fbig .flink{margin-top:0}
+@media(max-width:760px){
+.fbig{flex-direction:column}
+.fbig-ph img{min-height:0;aspect-ratio:4/3.2}
+.fbig-tx{padding:28px 22px 32px}
+.fbig-name{font-size:34px}
+.fbig-role{font-size:15px}
+.fbig-tx p{font-size:15.5px}
+}
+</style>
 </head>
 <body>
 
@@ -1005,13 +1026,19 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
   <div class="kick">Our Story · আমাদের কথা</div>
   <h2>CLOTHING FOR A MORE<br>MEANINGFUL TOMORROW</h2>
   <p>MOVA — Move With Style। আমরা বিশ্বাস করি, পোশাক শুধু পরার জিনিস না — এটা আপনার নিজের গল্প। তাই প্রতিটি পিস আমরা বানাই যত্নে, মানসম্মত কাপড়ে, সবার নাগালের দামে। বাংলাদেশের ঘরে ঘরে পৌঁছে যাক আসল স্টাইল।</p>
-  <div class="founder">
-    <div class="fph"><img class="fmain" src="images/founder-original.jpg" alt="Habib Ahmed — Founder, MOVA"></div>
-    <div>
-      <div class="fname">Habib Ahmed</div>
-      <div class="frole">Founder, MOVA · Founder &amp; Creative Director, Digital With Habib</div>
+  <div class="fbig">
+    <div class="fbig-ph">
+      <img src="images/founder-original.jpg" alt="Habib Ahmed — Founder, MOVA">
+      <div class="fbig-cap">FOUNDER / FASHION,<br>E-COMMERCE, BRAND DESIGN</div>
+    </div>
+    <div class="fbig-tx">
+      <div class="fbig-name">Habib Ahmed</div>
+      <div class="fbig-role">Founder, MOVA · Founder &amp; Creative Director, Digital With Habib</div>
       <p>আমি হাবিব আহমেদ — Digital With Habib-এর Founder &amp; Creative Director হিসেবে বহু brand গড়ার অভিজ্ঞতা নিয়েই MOVA শুরু করেছি। আমার লক্ষ্য একটাই: সেরা ডিজাইন আর মানসম্মত কাপড়, কিন্তু দামটা থাকবে বাংলাদেশের প্রতিটি পরিবারের নাগালে।</p>
-      <a class="flink" href="https://digitalwithhabib.github.io/" target="_blank" rel="noopener">আমাদের Global Design & Development ওয়েবসাইটটি দেখুন →</a>
+      <div class="fbig-row">
+        <span class="fbig-pill">💼 20+ Brands</span>
+        <a class="flink" href="https://digitalwithhabib.github.io/" target="_blank" rel="noopener">আমাদের Global Design &amp; Development ওয়েবসাইটটি দেখুন →</a>
+      </div>
     </div>
   </div>
 </div>
