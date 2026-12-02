@@ -111,6 +111,7 @@ header .back{color:#F8E9D4}
 @keyframes wcPop{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<style>.obox.done label,.obox.done .oconfirm,.obox.done .onote,.obox.done h3,.obox.done .oprice,.obox.done .okick,.obox.done .oclose{display:none}</style>
 </head>
 <body>
 
@@ -175,7 +176,7 @@ header .back{color:#F8E9D4}
     <label>বাচ্চার বয়স / সাইজ<input id="osize" type="text" placeholder="যেমন: ৫ বছর"></label>
     <label>পছন্দের রঙ<input id="ocolor" type="text" placeholder="রঙের নাম"></label>
     <button class="oconfirm" id="oconfirm" type="button">অর্ডার কনফার্ম করুন →</button>
-    <div class="onote">অর্ডারটি আমাদের WhatsApp এ পাঠানো হবে। বাকি টাকা Cash on Delivery.</div>
+    <div class="onote">অর্ডারটি website-এই সম্পন্ন হবে। বাকি টাকা Cash on Delivery.</div>
   </div>
 </div>
 
@@ -228,6 +229,7 @@ const omodal = document.getElementById('omodal');
 btn.addEventListener('click', () => {
   const pk = picked.textContent.replace(/^—\s*/, '').trim();
   if (pk) document.getElementById('ocolor').value = pk;
+  try{const u=JSON.parse(localStorage.getItem('movaUser')||'null');if(u){const st=(id,v)=>{const el=document.getElementById(id);if(el&&!el.value&&v)el.value=v;};st('oname',u.name);st('ophone',u.phone);st('oaddr',u.address);}}catch(e){}
   omodal.classList.add('open');
 });
 document.getElementById('oclose').addEventListener('click', () => omodal.classList.remove('open'));
@@ -239,9 +241,14 @@ document.getElementById('oconfirm').addEventListener('click', () => {
   const size = document.getElementById('osize').value.trim();
   const color = document.getElementById('ocolor').value.trim();
   if (!name || !phone || !addr){ alert('অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।'); return; }
-  const msg = 'নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)\nদাম: ৳৬৫০\n— — —\nনাম: ' + name + '\nমোবাইল: ' + phone + '\nঠিকানা: ' + addr + '\nবয়স/সাইজ: ' + (size || '-') + '\nরঙ: ' + (color || '-');
-  window.open('https://wa.me/8801824569562?text=' + encodeURIComponent(msg), '_blank');
-  omodal.classList.remove('open');
+  const order = {product:'বাচ্চাদের শীতের জ্যাকেট (Kids Winter Jacket)', price:'৳৬৫০', name:name, phone:phone, address:addr, size:size, color:color, time:new Date().toISOString(), page:'jacket'};
+  try{const L=JSON.parse(localStorage.getItem('movaOrders')||'[]');L.push(order);localStorage.setItem('movaOrders',JSON.stringify(L));}catch(e){}
+  try{fetch('https://formsubmit.co/ajax/movafashion@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New MOVA Order — Kids Jacket',Product:order.product,Price:order.price,Name:name,Phone:phone,Address:addr,Size:size||'-',Color:color||'-',Page:'jacket',Time:new Date(order.time).toLocaleString()})}).catch(()=>{});}catch(e){}
+  const obox=document.querySelector('.obox');
+  obox.classList.add('done');
+  let sv=document.getElementById('jSuccess');
+  if(!sv){sv=document.createElement('div');sv.id='jSuccess';obox.appendChild(sv);}
+  sv.innerHTML='<div style="width:60px;height:60px;border-radius:50%;background:#1d9e4b;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:6px auto 10px">✓</div><h3 style="text-align:center">অর্ডার সম্পন্ন হয়েছে!</h3><p style="font-size:14.5px;line-height:1.65;margin-top:8px">প্রোডাক্ট: বাচ্চাদের শীতের জ্যাকেট — ৳৬৫০<br>নাম: '+name+'<br>মোবাইল: '+phone+'<br>রঙ: '+(color||'-')+' · সাইজ/বয়স: '+(size||'-')+'</p><p style="background:#fff4e0;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;margin-top:10px">অর্ডারটি কনফার্ম করতে <b>৳১৫০ অগ্রিম</b> bKash (Send Money) পাঠান: <b>01734144347</b> — বাকি ৳৫০০ Cash on Delivery।</p><p style="font-size:13.5px;color:#8a6f5c;text-align:center;margin-top:10px">ধন্যবাদ! আমাদের টিম শীঘ্রই কল করে কনফার্ম করবে।</p><button type="button" onclick="location.reload()" style="width:100%;margin-top:14px;background:#A34E24;color:#F8E9D4;border:0;border-radius:999px;padding:13px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer">ঠিক আছে</button>';
 });
 
 function makeZoom(wrap, img){

@@ -368,6 +368,48 @@ footer{overflow:hidden}
 .hicon{cursor:pointer}
 button.hicon{background:none;border:none;color:inherit;padding:0}
 </style>
+<style>
+#accFace img{width:22px;height:22px;border-radius:50%;object-fit:cover;display:block}
+#accModal{position:fixed;inset:0;z-index:160;background:rgba(43,16,4,.55);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:70px 14px 14px;overflow-y:auto}
+#accModal.open{display:flex}
+.abox{background:#fffdf9;border-radius:20px;max-width:520px;width:100%;padding:24px 22px;position:relative;box-shadow:0 24px 60px rgba(43,16,4,.35);font-family:'Hind Siliguri',sans-serif}
+.abox h3{font-size:20px;color:#4E0B04;margin-bottom:4px}
+.abox h4{font-size:16.5px;color:#4E0B04;margin:18px 0 8px}
+.abox label{display:block;font-size:14px;font-weight:600;color:#5a4030;margin-top:12px}
+.abox input,.abox textarea{width:100%;margin-top:5px;border:1px solid #d9c6a5;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff}
+#accClose{position:absolute;top:12px;right:12px;background:#f3ead9;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px}
+.aphoto{display:flex;align-items:center;gap:14px;margin-top:10px}
+.aphoto img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#f3ead9;border:2px solid #e5d3ae}
+.aphoto label{background:#4E0B04;color:#fdf6ec;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px;margin-top:0}
+#accSave{width:100%;margin-top:18px;background:#A34E24;color:#F8E9D4;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.anote{font-size:12.5px;color:#8a6f5c;text-align:center;margin-top:10px}
+.aphead{display:flex;gap:14px;align-items:center;background:#faf5ec;border:1px solid #eadfce;border-radius:14px;padding:14px}
+.aphead img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#f3ead9}
+#apName{font-weight:800;font-size:17px;color:#2b1a12}
+#apPhone{font-size:13.5px;color:#a0522d;font-weight:700}
+#apAddr{font-size:13.5px;color:#5a4030}
+.apbtns{display:flex;gap:8px;margin-top:12px}
+.apbtns button{flex:1;padding:10px;border-radius:999px;border:1px solid #d9c6a5;background:#fff;font-family:inherit;font-weight:700;cursor:pointer;font-size:14px}
+#accLogout{color:#b03a1e}
+.ordrow{border:1px solid #eadfce;border-radius:12px;padding:11px 13px;margin-top:8px;background:#fff}
+.ordrow .op1{font-weight:700;color:#2b1a12;font-size:15px}
+.ordrow .op2{font-size:13px;color:#5a4030;margin-top:2px}
+.ordrow .op3{display:flex;justify-content:space-between;margin-top:5px;font-size:13px}
+.ostatus{background:#e9f7e9;color:#1d7a1d;font-weight:700;padding:2px 10px;border-radius:999px;font-size:12px}
+.oempty{text-align:center;color:#8a6f5c;padding:18px;font-size:14.5px}
+#ordSuccess{position:fixed;inset:0;z-index:170;background:rgba(43,16,4,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+#ordSuccess.open{display:flex}
+.sbox2{background:#fffdf9;border-radius:22px;max-width:460px;width:100%;padding:30px 24px;text-align:center;font-family:'Hind Siliguri',sans-serif;box-shadow:0 24px 60px rgba(43,16,4,.4)}
+.scheck{width:66px;height:66px;border-radius:50%;background:#1d9e4b;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.sbox2 h3{color:#4E0B04;font-size:22px}
+#osSummary{background:#faf5ec;border:1px solid #eadfce;border-radius:12px;padding:12px 14px;text-align:left;font-size:14.5px;margin:14px 0;line-height:1.65}
+#osAdvance{background:#fff4e0;border:1px solid #f0d9a8;border-radius:12px;padding:11px 13px;font-size:14px;text-align:left;line-height:1.6}
+.snote{font-size:13.5px;color:#8a6f5c;margin-top:12px}
+.sbox2 .sbtns{display:flex;gap:8px;margin-top:16px}
+.sbox2 .sbtns button{flex:1;padding:12px;border-radius:999px;font-family:inherit;font-weight:700;cursor:pointer;font-size:15px}
+#osOk{background:#A34E24;color:#F8E9D4;border:none}
+#osOrders{background:#fff;border:1px solid #d9c6a5;color:#4E0B04}
+</style>
 </head>
 <body>
 
@@ -378,13 +420,14 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
     <nav>
       <a href="#men">Shop</a>
       <a href="#special">Collections</a>
+      <a href="#" id="chatNavLink">Chat</a>
       <a href="#story">About</a>
     </nav>
     <div class="hright">
-      <button class="hicon" id="chatHeadBtn" aria-label="Chat with MOVA Assistant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></button>
+      
       <span class="hicon" id="searchBtn" role="button" aria-label="Search products"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span>
-      <span class="hicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span>
-      <span class="hicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="hbadge" id="hBadge" style="display:none">0</span></span>
+      <button class="hicon" id="accountBtn" aria-label="My account"><span id="accFace"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span></button>
+      <span class="hicon" id="bagBtn" role="button" aria-label="My orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="hbadge" id="hBadge" style="display:none">0</span></span>
     </div>
   </div>
 </header>
@@ -982,7 +1025,7 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
     <label>সাইজ / বয়স<input id="osize" type="text" placeholder="যেমন: ৫ বছর / L"></label>
     <label>পছন্দের রঙ<input id="ocolor" type="text" placeholder="রঙের নাম লিখুন"></label>
     <button class="oconfirm" id="oconfirm" type="button">অর্ডার কনফার্ম করুন →</button>
-    <div class="onote">অর্ডারটি আমাদের WhatsApp এ পাঠানো হবে। বাকি টাকা Cash on Delivery.</div>
+    <div class="onote">অর্ডারটি website-এই সম্পন্ন হবে। বাকি টাকা Cash on Delivery.</div>
   </div>
 </div>
 <script>
@@ -1066,9 +1109,12 @@ document.getElementById("oconfirm").addEventListener("click", function(){
   var size = document.getElementById("osize").value.trim();
   var color = document.getElementById("ocolor").value.trim();
   if (!name || !phone || !addr){ alert("অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।"); return; }
-  var msg = "নতুন অর্ডার — MOVA Website\nপ্রোডাক্ট: " + oProd + "\nদাম: " + oPrice + "\n— — —\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + addr + "\nসাইজ/বয়স: " + (size || "-") + "\nরঙ: " + (color || "-");
-  window.open("https://wa.me/8801824569562?text=" + encodeURIComponent(msg), "_blank");
+  var order = {product:oProd, price:oPrice, name:name, phone:phone, address:addr, size:size, color:color, time:new Date().toISOString(), page:"home"};
+  try{var L=JSON.parse(localStorage.getItem("movaOrders")||"[]");L.push(order);localStorage.setItem("movaOrders",JSON.stringify(L));}catch(e){}
+  if(window.movaNotifyOrder)window.movaNotifyOrder(order);
   closeOrder();
+  if(window.movaShowSuccess)window.movaShowSuccess(order);
+  if(window.movaPaintBadge)window.movaPaintBadge();
 });
 
 function makeZoom(wrap, img){
@@ -1352,19 +1398,15 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 <script>
 (function(){
   /* Header chat button (shop-style, top bar) */
-  var chb=document.getElementById('chatHeadBtn');
-  if(chb)chb.addEventListener('click',function(){var f=document.getElementById('movaChatFab');if(f)f.click();});
+  var chb=document.getElementById('chatNavLink');
+  if(chb)chb.addEventListener('click',function(e){e.preventDefault();var f=document.getElementById('movaChatFab');if(f)f.click();});
 
   /* Order badge: hidden by default, counts real orders placed on this device */
   var badge=document.getElementById('hBadge');
-  function orderCount(){try{return parseInt(localStorage.getItem('movaOrderCount')||'0',10)||0;}catch(e){return 0;}}
+  function orderCount(){try{var L=JSON.parse(localStorage.getItem('movaOrders')||'[]');if(L&&L.length)return L.length;}catch(e){}try{return parseInt(localStorage.getItem('movaOrderCount')||'0',10)||0;}catch(e){return 0;}}
   function paintBadge(){if(!badge)return;var n=orderCount();badge.textContent=n;badge.style.display=n>0?'flex':'none';}
   paintBadge();
-  var oc=document.getElementById('oconfirm');
-  if(oc)oc.addEventListener('click',function(){
-    var nm=(document.getElementById('oname')||{}).value||'',ph=(document.getElementById('ophone')||{}).value||'',ad=(document.getElementById('oaddr')||{}).value||'';
-    if(nm.trim()&&ph.trim()&&ad.trim()){try{localStorage.setItem('movaOrderCount',String(orderCount()+1));}catch(e){}paintBadge();}
-  });
+  window.movaPaintBadge=paintBadge;
 
   /* Working search over all product cards */
   var overlay=document.getElementById('searchOverlay'),input=document.getElementById('searchInput'),results=document.getElementById('searchResults');
@@ -1399,6 +1441,151 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   overlay.addEventListener('click',function(e){if(e.target===overlay)closeSearch();});
   input.addEventListener('input',function(){render(input.value);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();});
+})();
+</script>
+
+<div id="accModal" role="dialog" aria-label="My account">
+  <div class="abox">
+    <button id="accClose" aria-label="Close">✕</button>
+    <div id="accLoginView">
+      <h3>লগইন / প্রোফাইল</h3>
+      <p style="font-size:13.5px;color:#8a6f5c">আপনার নাম, ঠিকানা আর ছবি দিয়ে প্রোফাইল তৈরি করুন — save থাকবে, পরের অর্ডারে auto-fill হবে।</p>
+      <div class="aphoto"><img id="accPhotoPrev" alt=""><label for="accPhotoInput">📷 ছবি দিন</label><input id="accPhotoInput" type="file" accept="image/*" hidden></div>
+      <label>আপনার নাম<input id="accName" type="text" placeholder="নাম লিখুন"></label>
+      <label>মোবাইল নম্বর<input id="accPhone" type="tel" placeholder="01XXXXXXXXX"></label>
+      <label>সম্পূর্ণ ঠিকানা<textarea id="accAddr" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></label>
+      <button id="accSave" type="button">Save করুন</button>
+      <p class="anote">তথ্য শুধু আপনার এই device-এ save থাকে।</p>
+    </div>
+    <div id="accProfileView" style="display:none">
+      <h3>আমার অ্যাকাউন্ট</h3>
+      <div class="aphead"><img id="apPhoto" alt=""><div><div id="apName"></div><div id="apPhone"></div><div id="apAddr"></div></div></div>
+      <div class="apbtns"><button id="accEdit" type="button">✏️ তথ্য Edit করুন</button><button id="accLogout" type="button">Logout</button></div>
+      <h4>আমার অর্ডারসমূহ (<span id="apCount">0</span>)</h4>
+      <div id="apOrders"></div>
+    </div>
+  </div>
+</div>
+
+<div id="ordSuccess" role="dialog" aria-label="Order complete">
+  <div class="sbox2">
+    <div class="scheck">✓</div>
+    <h3>অর্ডার সম্পন্ন হয়েছে!</h3>
+    <div id="osSummary"></div>
+    <div id="osAdvance" style="display:none">অর্ডারটি কনফার্ম করতে <b>৳১৫০ অগ্রিম</b> bKash (Send Money) পাঠান এই নম্বরে: <b>01734144347</b> — বাকি টাকা Cash on Delivery। অগ্রিম পাঠিয়ে আপনার নাম্বারটি আমাদের জানিয়ে দিন।</div>
+    <p class="snote">ধন্যবাদ! আমাদের টিম শীঘ্রই কল করে অর্ডারটি কনফার্ম করবে।</p>
+    <div class="sbtns"><button id="osOrders" type="button">আমার অর্ডার দেখুন</button><button id="osOk" type="button">ঠিক আছে</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function getUser(){try{return JSON.parse(localStorage.getItem('movaUser')||'null');}catch(e){return null;}}
+  function getOrders(){try{return JSON.parse(localStorage.getItem('movaOrders')||'[]');}catch(e){return[];}}
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function fmtTime(iso){try{var d=new Date(iso);return d.toLocaleDateString('bn-BD')+' · '+d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
+
+  /* ---- Notify Habib by email (FormSubmit -> movafashion@gmail.com) ---- */
+  window.movaNotifyOrder=function(o){
+    try{
+      fetch('https://formsubmit.co/ajax/movafashion@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({_subject:'New MOVA Order — '+o.product,Product:o.product,Price:o.price||'',Name:o.name,Phone:o.phone,Address:o.address,Size:o.size||'-',Color:o.color||'-',Page:o.page||'',Time:new Date(o.time).toLocaleString()})
+      }).catch(function(){});
+    }catch(e){}
+  };
+
+  /* ---- Success screen ---- */
+  var suc=document.getElementById('ordSuccess');
+  window.movaShowSuccess=function(o){
+    document.getElementById('osSummary').innerHTML='<b>'+esc(o.product)+'</b>'+(o.price?' — '+esc(o.price):'')+'<br>নাম: '+esc(o.name)+'<br>মোবাইল: '+esc(o.phone)+'<br>ঠিকানা: '+esc(o.address)+(o.size?'<br>সাইজ/বয়স: '+esc(o.size):'')+(o.color?'<br>রঙ: '+esc(o.color):'');
+    document.getElementById('osAdvance').style.display=(o.product.indexOf('জ্যাকেট')>-1||o.product.toLowerCase().indexOf('jacket')>-1)?'block':'none';
+    suc.classList.add('open');
+  };
+  document.getElementById('osOk').addEventListener('click',function(){suc.classList.remove('open');});
+  suc.addEventListener('click',function(e){if(e.target===suc)suc.classList.remove('open');});
+
+  /* ---- Account modal ---- */
+  var modal=document.getElementById('accModal'),loginV=document.getElementById('accLoginView'),profV=document.getElementById('accProfileView');
+  var photoData='';
+  var faceEl0=document.getElementById('accFace');var faceDefault=faceEl0?faceEl0.innerHTML:'';
+  function paintFace(){
+    var u=getUser(),face=document.getElementById('accFace');
+    if(!face)return;
+    if(!u){face.innerHTML=faceDefault;return;}
+    if(u.photo)face.innerHTML='<img src="'+u.photo+'" alt="">';
+    else if(u&&u.name)face.innerHTML='<span style="display:flex;width:22px;height:22px;border-radius:50%;background:#F8E9D4;color:#8A3E1B;font-size:12px;font-weight:800;align-items:center;justify-content:center">'+esc(u.name.trim().charAt(0))+'</span>';
+  }
+  function renderOrders(){
+    var list=getOrders().slice().reverse();
+    document.getElementById('apCount').textContent=list.length;
+    var box=document.getElementById('apOrders');
+    if(!list.length){box.innerHTML='<div class="oempty">এখনো কোনো অর্ডার করা হয়নি (0 orders)।</div>';return;}
+    box.innerHTML=list.map(function(o){
+      return '<div class="ordrow"><div class="op1">'+esc(o.product)+'</div><div class="op2">'+esc(o.name)+' · '+esc(o.phone)+'<br>'+esc(o.address)+(o.size?'<br>সাইজ/বয়স: '+esc(o.size):'')+(o.color?'<br>রঙ: '+esc(o.color):'')+'</div><div class="op3"><span>'+fmtTime(o.time)+'</span><span class="ostatus">অর্ডার গৃহীত হয়েছে</span></div></div>';
+    }).join('');
+  }
+  function showProfile(){
+    var u=getUser();if(!u){showLogin();return;}
+    loginV.style.display='none';profV.style.display='block';
+    document.getElementById('apPhoto').src=u.photo||'';
+    document.getElementById('apName').textContent=u.name;
+    document.getElementById('apPhone').textContent=u.phone;
+    document.getElementById('apAddr').textContent=u.address;
+    renderOrders();
+  }
+  function showLogin(){
+    var u=getUser();
+    profV.style.display='none';loginV.style.display='block';
+    if(u){document.getElementById('accName').value=u.name||'';document.getElementById('accPhone').value=u.phone||'';document.getElementById('accAddr').value=u.address||'';photoData=u.photo||'';document.getElementById('accPhotoPrev').src=photoData;}
+  }
+  function openAcc(toOrders){
+    modal.classList.add('open');
+    if(getUser())showProfile();else showLogin();
+    if(toOrders&&getUser()){setTimeout(function(){document.getElementById('apOrders').scrollIntoView({block:'start'});},60);}
+  }
+  window.movaOpenAccount=openAcc;
+  document.getElementById('osOrders').addEventListener('click',function(){suc.classList.remove('open');openAcc(true);});
+  var ab=document.getElementById('accountBtn');if(ab)ab.addEventListener('click',function(){openAcc(false);});
+  var bb=document.getElementById('bagBtn');if(bb)bb.addEventListener('click',function(){openAcc(true);});
+  document.getElementById('accClose').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  document.getElementById('accPhotoInput').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement('canvas');var sz=160;c.width=sz;c.height=sz;
+      var x=c.getContext('2d');var m=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+      photoData=c.toDataURL('image/jpeg',0.82);
+      document.getElementById('accPhotoPrev').src=photoData;
+      URL.revokeObjectURL(img.src);
+    };
+    img.src=URL.createObjectURL(f);
+  });
+  document.getElementById('accSave').addEventListener('click',function(){
+    var n=document.getElementById('accName').value.trim(),p=document.getElementById('accPhone').value.trim(),a=document.getElementById('accAddr').value.trim();
+    if(!n||!p||!a){alert('অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন।');return;}
+    try{localStorage.setItem('movaUser',JSON.stringify({name:n,phone:p,address:a,photo:photoData}));}catch(e){try{localStorage.setItem('movaUser',JSON.stringify({name:n,phone:p,address:a,photo:''}));}catch(e2){}}
+    paintFace();showProfile();
+  });
+  document.getElementById('accEdit').addEventListener('click',showLogin);
+  document.getElementById('accLogout').addEventListener('click',function(){
+    try{localStorage.removeItem('movaUser');}catch(e){}
+    photoData='';document.getElementById('accPhotoPrev').src='';
+    paintFace();showLogin();
+  });
+  paintFace();
+
+  /* ---- Prefill order form from saved profile ---- */
+  if(window.openOrder){
+    var _oo=window.openOrder;
+    window.openOrder=function(prod,price){
+      _oo(prod,price);
+      var u=getUser();if(!u)return;
+      var set=function(id,v){var el=document.getElementById(id);if(el&&!el.value&&v)el.value=v;};
+      set('oname',u.name);set('ophone',u.phone);set('oaddr',u.address);
+    };
+  }
 })();
 </script>
 </body>
