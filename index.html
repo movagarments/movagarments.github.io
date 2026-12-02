@@ -350,9 +350,6 @@ header.solid{background:rgba(154,74,34,.42);backdrop-filter:blur(22px) saturate(
 
 .slide picture{display:block;width:100%;height:100%}
 @media(min-width:641px){.hero .slide.couple img{object-position:50% 38%}}
-
-@media(min-width:641px){.slide.mob{display:none}}
-@media(max-width:640px){.hero .slide.mob img{object-position:50% 45%}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style id="wc-css">
@@ -628,7 +625,6 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
   <div class="slide"><img src="images/hero/hero-blazer.jpg" alt="MOVA Men's Blazer Style"></div>
   <div class="slide s3"><img src="images/hero/hero-store.jpg?v=2" alt="MOVA Men's Overcoat — rust, in store"></div>
   <div class="slide s4"><img src="images/hero/hero-puffer.jpg" alt="MOVA Men's Puffer Jacket — rust"></div>
-<div class="slide mob"><img src="images/hero/hero-couple2.jpg" alt="MOVA Couple Collection — terracotta coats"></div>
   <div class="shade"></div>
   <div class="hero-copy">
     <div class="kick">New Collection</div>
@@ -1260,7 +1256,7 @@ document.querySelectorAll(".wa-order").forEach(function(a){
   var msg = "আসসালামু আলাইকুম! MOVA থেকে " + item + " সম্পর্কে জানতে ও অর্ডার করতে চাই।";
   a.href = "https://wa.me/8801824569562?text=" + encodeURIComponent(msg);
 });
-var slides = Array.from(document.querySelectorAll(".slide")).filter(function(el){return !el.classList.contains("mob") || window.innerWidth<=640}), dots = document.getElementById("dots"), cur = 0, timer;
+var slides = document.querySelectorAll(".slide"), dots = document.getElementById("dots"), cur = 0, timer;
 slides.forEach(function(_, i){
   var b = document.createElement("button");
   if (i === 0) b.className = "on";
