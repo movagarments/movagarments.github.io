@@ -317,6 +317,14 @@ header nav a:nth-child(2){border-bottom-color:#FFF7EA}
 .dots button{width:26px!important;height:3px!important;border-radius:2px!important;background:rgba(255,247,234,.35)!important;border:none!important}
 .dots button.on{background:#FFF7EA!important;width:38px!important}
 section[id],div[id="story"],div[id="reviews"]{scroll-margin-top:86px}
+
+/* Per Habib: no line-art MOVA in hero; hero text aligned with the header logo; bigger headline + button */
+.hero::after{display:none!important}
+.hero-copy{padding-left:max(22px,calc((100vw - 1280px)/2 + 22px))!important;padding-right:22px!important}
+.hero-copy h1{font-size:clamp(66px,11.8vw,172px)!important}
+.hero-copy .kick{font-size:13.5px!important}
+.shop-btn{padding:19px 46px!important;font-size:15px!important}
+@media(max-width:640px){.hero-copy h1{font-size:14.5vw!important}.shop-btn{padding:16px 36px!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style id="wc-css">
