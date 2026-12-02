@@ -1117,7 +1117,7 @@ if (pz) makeZoom(pz, pz.querySelector("img"));
 @keyframes mcFabIn{from{transform:translateY(24px) scale(.6);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes mcPulse{0%{box-shadow:0 10px 26px rgba(0,0,0,.30),0 0 0 0 rgba(164,74,42,.45)}100%{box-shadow:0 10px 26px rgba(0,0,0,.30),0 0 0 18px rgba(164,74,42,0)}}
 #movaChatFab.pulse{animation:mcPulse 1.6s ease-out 3}
-#movaChatInvite{position:fixed;right:18px;bottom:88px;z-index:66;width:min(322px,calc(100vw - 36px));background:#fffdf9;border:1px solid #eadfce;border-radius:18px;box-shadow:0 22px 50px rgba(43,16,4,.28);padding:15px 16px 13px;font-family:Manrope,system-ui,sans-serif;opacity:0;transform:translateY(18px) scale(.95);transform-origin:bottom right;pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.25,.35,1)}
+#movaChatInvite{position:fixed;right:18px;bottom:142px;z-index:66;width:min(322px,calc(100vw - 36px));background:#fffdf9;border:1px solid #eadfce;border-radius:18px;box-shadow:0 22px 50px rgba(43,16,4,.28);padding:15px 16px 13px;font-family:Manrope,system-ui,sans-serif;opacity:0;transform:translateY(18px) scale(.95);transform-origin:bottom right;pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.25,.35,1)}
 #movaChatInvite.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 #movaChatInvite:after{content:'';position:absolute;right:26px;bottom:-7px;width:14px;height:14px;background:#fffdf9;border-right:1px solid #eadfce;border-bottom:1px solid #eadfce;transform:rotate(45deg)}
 .mcInvHead{display:flex;align-items:center;gap:10px}
@@ -1131,9 +1131,15 @@ if (pz) makeZoom(pz, pz.querySelector("img"));
 .mcInvBtns button,.mcInvBtns a{flex:1;text-align:center;border-radius:999px;padding:10px 8px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none}
 .mcInvChat{background:#4E0B04;color:#fdf6ec;border:none}
 .mcInvWa{background:#25D366;color:#fff}
+
+#movaChatPill{position:fixed;right:18px;bottom:86px;z-index:65;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#a44a2a,#4E0B04);color:#fdf6ec;border:none;border-radius:999px;padding:11px 18px;font-family:Manrope,system-ui,sans-serif;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(43,16,4,.32);animation:mcPillFloat 3.2s ease-in-out infinite}
+#movaChatPill svg{width:18px;height:18px;fill:#fdf6ec;flex:none}
+#movaChatPill .mcDot2{width:9px;height:9px;border-radius:50%;background:#25D366;flex:none}
+@keyframes mcPillFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 </style>
 <button id="movaChatFab" aria-label="Chat with MOVA assistant"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.8c0 2.8 1.5 5.3 3.9 6.9-.1 1.2-.6 2.7-1.4 3.8 2.3-.2 4.4-1.1 5.9-2.1.5.1 1 .1 1.6.1 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg><span class="mcDot"></span></button>
 
+<button id="movaChatPill" type="button"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.8c0 2.8 1.5 5.3 3.9 6.9-.1 1.2-.6 2.7-1.4 3.8 2.3-.2 4.4-1.1 5.9-2.1.5.1 1 .1 1.6.1 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg>আমাদের এজেন্টের সাথে চ্যাট করুন<span class="mcDot2"></span></button>
 <div id="movaChatInvite" role="dialog" aria-label="Chat invitation">
   <div class="mcInvHead"><div class="mcInvAv">M<i></i></div><div><div class="mcInvT">MOVA Assistant</div><div class="mcInvS">● অনলাইনে আছে</div></div><button class="mcInvX" id="movaChatInviteX" aria-label="Close">✕</button></div>
   <div class="mcInvTxt">আসসালামু আলাইকুম! 👋 কোনো সাহায্য লাগবে? আমাদের এজেন্টের সাথে <b>চ্যাট করুন</b> বা <b>কথা বলুন</b> — দাম, রঙ, সাইজ বা অর্ডার, যেকোনো প্রশ্ন করুন।</div>
@@ -1158,7 +1164,7 @@ var history=[],opened=false,busy=false;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 function addMsg(cls,text){var d=document.createElement('div');d.className='mcMsg '+cls;d.innerHTML=linkify(text);body.appendChild(d);body.scrollTop=body.scrollHeight;return d;}
-function toggle(open){panel.classList.toggle('open',open);if(open&&!opened){opened=true;addMsg('bot','আসসালামু আলাইকুম! MOVA Fashion-এ স্বাগতম। Kids Hooded Padding Jacket (৳৬৫০) বা আমাদের অন্য product নিয়ে যেকোনো প্রশ্ন করুন — দাম, রঙ, সাইজ, অর্ডার — আমি সাহায্য করছি।');input.focus();}}
+function toggle(open){panel.classList.toggle('open',open);var pill=document.getElementById('movaChatPill');if(pill)pill.style.display=open?'none':'';if(open&&!opened){opened=true;addMsg('bot','আসসালামু আলাইকুম! MOVA Fashion-এ স্বাগতম। Kids Hooded Padding Jacket (৳৬৫০) বা আমাদের অন্য product নিয়ে যেকোনো প্রশ্ন করুন — দাম, রঙ, সাইজ, অর্ডার — আমি সাহায্য করছি।');input.focus();}}
 fab.addEventListener('click',function(){toggle(!panel.classList.contains('open'));});
 closeBtn.addEventListener('click',function(){toggle(false);});
 chips.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){input.value=e.target.textContent;send();}});
@@ -1192,6 +1198,7 @@ function hideInvite(){invite.classList.remove('show');}
 document.getElementById('movaChatInviteX').addEventListener('click',function(){hideInvite();try{sessionStorage.setItem('mcInvite','1');}catch(e){}});
 document.getElementById('movaChatInviteChat').addEventListener('click',function(){hideInvite();try{sessionStorage.setItem('mcInvite','1');}catch(e){}toggle(true);});
 fab.addEventListener('click',hideInvite);
+document.getElementById('movaChatPill').addEventListener('click',function(){hideInvite();try{sessionStorage.setItem('mcInvite','1');}catch(e){}toggle(true);});
 function maybeInvite(){
   if(invShown||panel.classList.contains('open'))return;
   try{if(sessionStorage.getItem('mcInvite'))return;}catch(e){}
