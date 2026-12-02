@@ -270,6 +270,10 @@ footer h4{font-family:'Manrope',sans-serif;letter-spacing:.24em;text-transform:u
 .mmItem:active{background:var(--cream2)}
 .mmDiv{height:1px;background:#eadfce;margin:6px 8px}
 @media(min-width:761px){#mobileMenu{display:none!important}}
+
+#menuBtn{color:#F8E9D4!important;width:42px;height:42px;align-items:center;justify-content:center;margin:-6px -8px -6px -4px}
+#menuBtn svg{width:27px;height:27px}
+.mmBot{align-items:center;font-weight:800}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style id="wc-css">
@@ -511,6 +515,8 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 </header>
 
 <div id="mobileMenu" aria-hidden="true">
+  <button type="button" class="mmItem mmBot" id="mmBot"><span class="mcFace" style="margin-right:11px"><svg viewBox="0 0 48 48" width="27" height="27" fill="none" aria-hidden="true"><path d="M24 4.5C13.4 4.5 4.8 12.3 4.8 22c0 5.6 2.9 10.6 7.4 13.8-.4 2.6-1.4 5.4-3 7.7 4.6-.4 8.9-2 12-4 .9.1 1.9.2 2.8.2 10.6 0 19.2-7.9 19.2-17.6S34.6 4.5 24 4.5z" stroke="#6D5DF6" stroke-width="3.2" stroke-linejoin="round"/><circle class="mcEye" cx="17.6" cy="21.6" r="2.7" fill="#6D5DF6"/><circle class="mcEye" cx="30.4" cy="21.6" r="2.7" fill="#6D5DF6"/></svg></span>MOVA Assistant<span style="margin-left:auto;color:#1faa55;font-size:12.5px;font-weight:700">&#9679; Online</span></button>
+  <div class="mmDiv"></div>
   <a href="#men" class="mmItem">Shop · শপ</a>
   <a href="#special" class="mmItem">Collections · কালেকশন</a>
   <a href="#" class="mmItem" id="mmChat">Chat · চ্যাট করুন</a>
@@ -530,6 +536,7 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
   menu.querySelectorAll('a.mmItem').forEach(function(a){ a.addEventListener('click', close); });
   function trig(id){ var el=document.getElementById(id); close(); if(el) el.click(); }
   document.getElementById('mmChat').addEventListener('click', function(e){ e.preventDefault(); trig('chatNavLink'); });
+  document.getElementById('mmBot').addEventListener('click', function(){ trig('chatNavLink'); });
   document.getElementById('mmSearch').addEventListener('click', function(){ trig('searchBtn'); });
   document.getElementById('mmLogin').addEventListener('click', function(){ trig('accountBtn'); });
   document.getElementById('mmOrders').addEventListener('click', function(){ trig('bagBtn'); });
