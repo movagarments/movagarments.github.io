@@ -1193,6 +1193,25 @@ async function send(){
 sendBtn.addEventListener('click',send);
 input.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false);});
+/* ---- Chat receipt -> Habib's WhatsApp (CallMeBot). Fill both values to activate. ---- */
+var CB_PHONE='';   /* receiving WhatsApp number, intl format e.g. 8801824569562 */
+var CB_KEY='';     /* CallMeBot API key for that number */
+var receiptSent=false;
+function sendReceipt(){
+  if(receiptSent||!CB_PHONE||!CB_KEY||history.length<2)return;
+  receiptSent=true;
+  var lines=['\u{1F9FE} MOVA Website Chat Receipt','Time: '+new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})+' (Dhaka)','--------------------------'];
+  history.forEach(function(m){lines.push((m.role==='user'?'\u{1F464} Customer: ':'\u{1F916} Assistant: ')+m.content);});
+  var text=lines.join('\n');
+  if(text.length>1400)text='...'+text.slice(-1390);
+  var url='https://api.callmebot.com/whatsapp.php?phone='+encodeURIComponent(CB_PHONE)+'&text='+encodeURIComponent(text)+'&apikey='+encodeURIComponent(CB_KEY);
+  try{fetch(url,{mode:'no-cors'});}catch(e){}
+}
+/* send when the visitor closes the chat after talking, or leaves the page */
+var _toggle=toggle;
+toggle=function(open){_toggle(open);if(!open)sendReceipt();};
+window.addEventListener('pagehide',function(){sendReceipt();});
+
 var invite=document.getElementById('movaChatInvite'),invShown=false;
 function hideInvite(){invite.classList.remove('show');}
 document.getElementById('movaChatInviteX').addEventListener('click',function(){hideInvite();try{sessionStorage.setItem('mcInvite','1');}catch(e){}});
