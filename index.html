@@ -653,36 +653,39 @@ button.hicon{background:none;border:none;color:inherit;padding:0}
 
 <style>
 .ws-wrap{max-width:1280px;margin:0 auto;padding:64px 22px 0}
-.ws-band{background:linear-gradient(140deg,#FFFDF8 0%,#F6EBD7 60%,#EFDCBE 100%);border:1.5px solid #E3C491;border-radius:30px;padding:52px 54px;display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;box-shadow:0 24px 50px -30px rgba(78,11,4,.35)}
+.ws-band{background:linear-gradient(140deg,#FFFDF8 0%,#F6EBD7 60%,#EFDCBE 100%);border:1.5px solid #E3C491;border-radius:30px;padding:52px 54px;box-shadow:0 24px 50px -30px rgba(78,11,4,.35)}
 .ws-kick{letter-spacing:.34em;font-size:12px;font-weight:800;color:var(--terra);text-transform:uppercase}
-.ws-band h2{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:.01em;color:var(--ink);margin:12px 0 4px;line-height:1.12}
+.ws-band h2{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(29px,3.9vw,44px);color:var(--ink);margin:12px 0 4px;line-height:1.14}
 .ws-band h2 em{font-style:normal;color:var(--terra)}
 .ws-bn{font-size:19px;font-weight:700;color:var(--ink);opacity:.92}
-.ws-band p{margin-top:12px;font-size:16px;line-height:1.7;color:#5b3423;max-width:52ch}
-.ws-btn{display:inline-flex;align-items:center;gap:9px;margin-top:24px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15.5px;letter-spacing:.04em;padding:14px 28px;border-radius:999px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.ws-band p{margin-top:12px;font-size:16px;line-height:1.7;color:#5b3423;max-width:68ch}
+.ws-chain{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+.ws-step{position:relative;background:rgba(255,255,255,.75);border:1px solid #E7CD9F;border-radius:18px;padding:20px 16px;text-align:center}
+.ws-step:not(:last-child)::after{content:"\2192";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:800;color:var(--terra);z-index:2}
+.ws-step .n{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--terra)}
+.ws-step b{display:block;margin-top:7px;font-size:16.5px;color:var(--ink)}
+.ws-step span{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#6b4230}
+.ws-btn{display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15.5px;letter-spacing:.04em;padding:14px 28px;border-radius:999px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
 .ws-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(78,11,4,.5)}
 .ws-note{margin-top:13px;font-size:13.5px;color:#7a4a2e}
-.ws-tiles{display:grid;gap:14px}
-.ws-tile{background:rgba(255,255,255,.72);border:1px solid #E7CD9F;border-radius:18px;padding:20px 22px}
-.ws-tile b{display:block;font-size:17px;color:var(--ink);letter-spacing:.02em}
-.ws-tile span{display:block;margin-top:4px;font-size:14.5px;line-height:1.55;color:#6b4230}
-@media(max-width:860px){.ws-band{grid-template-columns:1fr;padding:38px 26px;gap:28px}.ws-wrap{padding-top:48px}}
+@media(max-width:960px){.ws-chain{grid-template-columns:repeat(2,1fr)}.ws-step:not(:last-child)::after{display:none}}
+@media(max-width:860px){.ws-band{padding:38px 26px}.ws-wrap{padding-top:48px}}
 </style>
 <div class="ws-wrap" id="wholesale">
   <div class="ws-band">
-    <div>
-      <div class="ws-kick">For Business · ব্যবসায়ীদের জন্য</div>
-      <h2>Manufacturer <em>&amp;</em> Wholesaler</h2>
-      <div class="ws-bn">আমরা নিজেরাই তৈরি করি — সরাসরি প্রস্তুতকারকের কাছ থেকে কিনুন</div>
-      <p>MOVA নিজস্ব প্রোডাকশনে পোশাক তৈরি করে। দোকান, শোরুম ও অনলাইন ব্যবসার জন্য পাইকারি সাপ্লাই দিই সরাসরি কারখানার দামে — মাঝখানে কোনো মিডলম্যান নেই, তাই দাম কম, কোয়ালিটি নিশ্চিত।</p>
-      <a class="ws-btn" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp-এ পাইকারি অর্ডার করুন</a>
-      <div class="ws-note">পাইকারি দামের জন্য আপনার দোকানের নাম ও ভিজিটিং কার্ডের ছবি পাঠান।</div>
+    <div class="ws-kick">For Business · ব্যবসায়ীদের জন্য</div>
+    <h2>Design <em>to</em> Manufacturing — Buying House, Wholesaler <em>&amp;</em> Retailer</h2>
+    <div class="ws-bn">ডিজাইন থেকে তৈরি, পাইকারি থেকে খুচরা — সব এক ছাদের নিচে</div>
+    <p>MOVA নিজে ডিজাইন করে, নিজস্ব প্রোডাকশনে তৈরি করে। বায়ার, দোকান, শোরুম ও অনলাইন ব্যবসার জন্য সরাসরি প্রস্তুতকারকের দামে পাইকারি সাপ্লাই দিই — মাঝখানে কোনো মিডলম্যান নেই, তাই দাম কম, কোয়ালিটি নিশ্চিত।</p>
+    <div class="ws-chain">
+      <div class="ws-step"><span class="n">STEP 1</span><b>Design</b><span>নিজস্ব ডিজাইন — ট্রেন্ড অনুযায়ী নতুন কালেকশন</span></div>
+      <div class="ws-step"><span class="n">STEP 2</span><b>Manufacturing</b><span>নিজস্ব প্রোডাকশনে তৈরি, হাতে যাচাই করা কোয়ালিটি</span></div>
+      <div class="ws-step"><span class="n">STEP 3</span><b>Buying House</b><span>দেশি-বিদেশি বায়ারদের জন্য সোর্সিং ও অর্ডার সাপোর্ট</span></div>
+      <div class="ws-step"><span class="n">STEP 4</span><b>Wholesale</b><span>বাল্ক অর্ডারে সরাসরি কারখানার দামে পাইকারি সাপ্লাই</span></div>
+      <div class="ws-step"><span class="n">STEP 5</span><b>Retail</b><span>নিজস্ব ব্র্যান্ডে সারাদেশে খুচরা বিক্রি ও হোম ডেলিভারি</span></div>
     </div>
-    <div class="ws-tiles">
-      <div class="ws-tile"><b>Own Production · নিজস্ব তৈরি</b><span>নিজস্ব প্রোডাকশনে তৈরি — প্রতিটা পিসের কোয়ালিটি আমাদের নিজের হাতে যাচাই করা।</span></div>
-      <div class="ws-tile"><b>Wholesale Price · পাইকারি দাম</b><span>বাল্ক অর্ডারে সরাসরি প্রস্তুতকারকের দাম — দোকান ও রিসেলারদের জন্য বিশেষ রেট।</span></div>
-      <div class="ws-tile"><b>Nationwide Supply · সারাদেশে সাপ্লাই</b><span>ঢাকাসহ সারা বাংলাদেশের যেকোনো জেলায় পাইকারি ডেলিভারি পৌঁছে দিই।</span></div>
-    </div>
+    <a class="ws-btn" href="https://wa.me/8801824569562" target="_blank" rel="noopener">WhatsApp-এ বিজনেস অর্ডার করুন</a>
+    <div class="ws-note">পাইকারি দামের জন্য আপনার দোকানের নাম ও ভিজিটিং কার্ডের ছবি পাঠান।</div>
   </div>
 </div>
 
